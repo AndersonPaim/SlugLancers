@@ -29,14 +29,12 @@ public class HeroCombatant : Combatant, IDisposable
             _slots.Add(slot);
         }
 
-        CombatManager.Instance.OnTick += HandleTick;
         InputManager.Instance.OnButtonPressed += HandleButtonPressed;
         UpdateUI();
     }
 
     public void Dispose()
     {
-        CombatManager.Instance.OnTick -= HandleTick;
         InputManager.Instance.OnButtonPressed -= HandleButtonPressed;
     }
 

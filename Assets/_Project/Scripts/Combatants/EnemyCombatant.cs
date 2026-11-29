@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -7,6 +8,7 @@ public enum EnemyCycleState { Idle, Windup, Action }
 
 public class EnemyCombatant : Combatant
 {
+    [SerializeField] private TextMeshProUGUI _statusText;
     [SerializeField] private TextMeshProUGUI _hpText;
     
     private int _tickOffset = 1; //TODO OFFSET MECHANIC
@@ -44,6 +46,8 @@ public class EnemyCombatant : Combatant
 
     protected override void HandleTick()
     {
+        _statusText.text = State.ToString() + " : " + _ticksLeft.ToString();
+        
         if (!IsAlive || _cycles.Count == 0) return;
 
         _ticksLeft--;
@@ -97,6 +101,7 @@ public class EnemyCombatant : Combatant
         
         if (CombatManager.Instance.TryExecuteAction(cycle.actionId, this, targets))
         {
+            transform.DOPunchScale(Vector3.one * 0.2f, 0.2f);
             Debug.Log("ENEMY ACTION");
         }
     }

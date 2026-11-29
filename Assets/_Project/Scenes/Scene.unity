@@ -549,7 +549,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4624076a281544045880a74328c7487b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatManager
-  _tickDuration: 1
+  _tickDuration: 0.25
   _enemies:
   - {fileID: 11400000, guid: 0bf6137a34f19d34aa3cabee410cfd9c, type: 2}
   - {fileID: 11400000, guid: 0bf6137a34f19d34aa3cabee410cfd9c, type: 2}
@@ -562,6 +562,12 @@ MonoBehaviour:
   _heroesPosition: {fileID: 469799431}
   _enemyPrefab: {fileID: 1729677321356383053, guid: 27e14da469f87ce438a31c06252ab0f2, type: 3}
   _enemiesPosition: {fileID: 1727194594}
+  _damageColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  _healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
+  _floatingFontSize: 36
+  _floatingLifetime: 1
+  _floatingRiseSpeed: 60
+  _floatingRandomOffsetX: 20
   SelectedCombatant: {fileID: 0}
 --- !u!4 &1308432204
 Transform:

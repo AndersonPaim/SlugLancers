@@ -1,20 +1,29 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CombatManager : MonoBehaviour
 {
     public static CombatManager Instance { get; private set; }
 
-    [SerializeField] private float _tickDuration = 1f; // duração do tick em segundos
+    [SerializeField] private float _tickDuration = 1f; //duração do tick em segundos
     [SerializeField] private List<EnemyProperties> _enemies = new();
     [SerializeField] private List<HeroProperties> _heroes = new();
     [SerializeField] private HeroCombatant _heroPrefab;
     [SerializeField] private Transform _heroesPosition;
     [SerializeField] private EnemyCombatant _enemyPrefab;
     [SerializeField] private Transform _enemiesPosition;
-    
+
+    [Header("Floating Text")]
+    [SerializeField] private Color _damageColor;
+    [SerializeField] private Color _healColor;
+    [SerializeField] private float _floatingFontSize = 36f;
+    [SerializeField] private float _floatingLifetime = 1f;
+    [SerializeField] private float _floatingRiseSpeed = 60f;
+    [SerializeField] private float _floatingRandomOffsetX = 20f;
+
     public Action OnTick;
     public Action OnCombatStarted;
     public Action OnCombatStopped;
@@ -76,7 +85,7 @@ public class CombatManager : MonoBehaviour
 
             buttonOffset += hero.actions.Count;
         }
-        
+
         foreach (EnemyProperties enemy in _enemies)
         {
             EnemyCombatant combatant = Instantiate(_enemyPrefab, _enemiesPosition);
@@ -117,7 +126,7 @@ public class CombatManager : MonoBehaviour
             OnTick?.Invoke();
         }
     }
-    
+
     /*private void HandleCombatantDied(Combatant dead)
     {
         if (!_inCombat) return;
@@ -151,14 +160,18 @@ public class CombatManager : MonoBehaviour
         Execute(action, source, targets);
         return true;
     }
-    
-    public void Execute(ActionProperties action, Combatant source, List<Combatant> targets)
+
+    private void Execute(ActionProperties action, Combatant source, List<Combatant> targets)
     {
+        bool isHeal = action.damageTypes.Contains(DamageTypes.Healing);
+
         foreach (Combatant target in targets)
         {
             if (!target.IsAlive) continue;
 
-            if (action.damageTypes.Contains(DamageTypes.Healing))
+            int hpBefore = target.CurrentHp;
+
+            if (isHeal)
             {
                 target.Heal(action.damage);
             }
@@ -166,6 +179,54 @@ public class CombatManager : MonoBehaviour
             {
                 target.TakeDamage(action.damage, action.damageTypes);
             }
+
+            int amount = Mathf.Abs(target.CurrentHp - hpBefore);
+
+            if (isHeal && amount == 0) continue;
+            SpawnFloatingText(target, amount, isHeal);
         }
+    }
+
+    //TEMPORARY DAMAGE FEEDBACK
+    private void SpawnFloatingText(Combatant target, int amount, bool isHeal)
+    {
+        Canvas canvas = target.GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+
+        Canvas root = canvas.rootCanvas;
+        GameObject go = new GameObject("FloatingText", typeof(RectTransform));
+        go.transform.SetParent(root.transform, false);
+        RectTransform rect = (RectTransform)go.transform;
+        rect.sizeDelta = new Vector2(200f, 60f);
+        rect.position = target.transform.position + Vector3.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
+        TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
+        text.text = isHeal ? $"+{amount}" : amount.ToString();
+        text.fontSize = _floatingFontSize;
+        text.fontStyle = FontStyles.Bold;
+        text.alignment = TextAlignmentOptions.Center;
+        text.color = isHeal ? _healColor : _damageColor;
+        text.raycastTarget = false;
+        Destroy(go, _floatingLifetime + 0.1f);
+
+        StartCoroutine(AnimateFloatingText(rect, text, root.scaleFactor));
+    }
+
+    private IEnumerator AnimateFloatingText(RectTransform rect, TextMeshProUGUI text, float canvasScale)
+    {
+        Color baseColor = text.color;
+        float elapsed = 0f;
+
+        while (elapsed < _floatingLifetime)
+        {
+            if (rect == null) yield break;
+            elapsed += Time.deltaTime;
+            rect.position += Vector3.up * (_floatingRiseSpeed * canvasScale * Time.deltaTime);
+            float t = elapsed / _floatingLifetime;
+            float alpha = t < 0.5f ? 1f : 1f - (t - 0.5f) * 2f;
+            text.color = new Color(baseColor.r, baseColor.g, baseColor.b, alpha);
+            yield return null;
+        }
+
+        if (rect != null) Destroy(rect.gameObject);
     }
 }
