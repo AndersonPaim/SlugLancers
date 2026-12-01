@@ -5,5 +5,4 @@ using UnityEngine;
 public class EnemyActionProperties : ActionProperties
 {
     public int actionTicks;
-    public int critChance;
 }

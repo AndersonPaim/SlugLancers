@@ -15,10 +15,15 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private Transform _heroesPosition;
     [SerializeField] private EnemyCombatant _enemyPrefab;
     [SerializeField] private Transform _enemiesPosition;
+    [SerializeField] private List<int> _ismPool = new();
+    
+    [Header("Combat values")]
+    [SerializeField] private float _critMultiplier = 2f;
 
     [Header("Floating Text")]
     [SerializeField] private Color _damageColor;
     [SerializeField] private Color _healColor;
+    [SerializeField] private Color _criticalColor;
     [SerializeField] private float _floatingFontSize = 36f;
     [SerializeField] private float _floatingLifetime = 1f;
     [SerializeField] private float _floatingRiseSpeed = 60f;
@@ -70,7 +75,6 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-
     public void StartCombat()
     {
         if (_inCombat) return;
@@ -88,8 +92,13 @@ public class CombatManager : MonoBehaviour
 
         foreach (EnemyProperties enemy in _enemies)
         {
+            if (!TryGetFreeOffset(out int tickOffset))
+            {
+                break;
+            }
+
             EnemyCombatant combatant = Instantiate(_enemyPrefab, _enemiesPosition);
-            combatant.Initialize(enemy, buttonOffset);
+            combatant.Initialize(enemy, buttonOffset, tickOffset);
             _enemyCombatants.Add(combatant);
         }
 
@@ -127,6 +136,36 @@ public class CombatManager : MonoBehaviour
         }
     }
 
+    public bool TryGetFreeOffset(out int offset)
+    {
+        List<int> freeOffset = new();
+
+        foreach (int number in _ismPool)
+        {
+            if (!IsOffsetInUse(number)) freeOffset.Add(number);
+        }
+
+        if (freeOffset.Count == 0)
+        {
+            offset = 0;
+            return false;
+        }
+
+        offset = freeOffset[UnityEngine.Random.Range(0, freeOffset.Count)];
+        return true;
+    }
+
+    private bool IsOffsetInUse(int number)
+    {
+        foreach (Combatant combatant in _enemyCombatants)
+        {
+            if (combatant is EnemyCombatant enemy && enemy.IsAlive && enemy.TickOffset == number)
+                return true;
+        }
+
+        return false;
+    }
+
     /*private void HandleCombatantDied(Combatant dead)
     {
         if (!_inCombat) return;
@@ -143,7 +182,6 @@ public class CombatManager : MonoBehaviour
 
         return false;
     }
-
 
     public bool TryExecuteAction(ActionProperties action, Combatant source, List<Combatant> targets)
     {
@@ -170,6 +208,7 @@ public class CombatManager : MonoBehaviour
             if (!target.IsAlive) continue;
 
             int hpBefore = target.CurrentHp;
+            bool isCrit = false;
 
             if (isHeal)
             {
@@ -177,18 +216,22 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
-                target.TakeDamage(action.damage, action.damageTypes);
+                isCrit = UnityEngine.Random.value * 100f < action.critChance;
+                float damage = isCrit ? action.damage * _critMultiplier : action.damage;
+                target.TakeDamage(damage, action.damageTypes, isCrit);
             }
 
             int amount = Mathf.Abs(target.CurrentHp - hpBefore);
 
             if (isHeal && amount == 0) continue;
-            SpawnFloatingText(target, amount, isHeal);
+            SpawnFloatingText(target, amount, isHeal, isCrit);
         }
     }
+    
+    
 
     //TEMPORARY DAMAGE FEEDBACK
-    private void SpawnFloatingText(Combatant target, int amount, bool isHeal)
+    private void SpawnFloatingText(Combatant target, int amount, bool isHeal, bool isCrit)
     {
         Canvas canvas = target.GetComponentInParent<Canvas>();
         if (canvas == null) return;
@@ -204,7 +247,9 @@ public class CombatManager : MonoBehaviour
         text.fontSize = _floatingFontSize;
         text.fontStyle = FontStyles.Bold;
         text.alignment = TextAlignmentOptions.Center;
-        text.color = isHeal ? _healColor : _damageColor;
+        if (isCrit) text.color = _criticalColor;
+        if (isHeal) text.color = _healColor;
+        if (!isHeal && !isCrit) text.color = _damageColor;
         text.raycastTarget = false;
         Destroy(go, _floatingLifetime + 0.1f);
 

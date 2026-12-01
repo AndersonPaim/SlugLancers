@@ -562,8 +562,11 @@ MonoBehaviour:
   _heroesPosition: {fileID: 469799431}
   _enemyPrefab: {fileID: 1729677321356383053, guid: 27e14da469f87ce438a31c06252ab0f2, type: 3}
   _enemiesPosition: {fileID: 1727194594}
+  _ismPool: feffffffffffffff00000000010000000200000004000000i
+  _critMultiplier: 2
   _damageColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
+  _criticalColor: {r: 1, g: 0.71341777, b: 0, a: 1}
   _floatingFontSize: 36
   _floatingLifetime: 1
   _floatingRiseSpeed: 60

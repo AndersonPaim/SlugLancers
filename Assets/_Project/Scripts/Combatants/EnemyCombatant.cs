@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
@@ -10,22 +9,24 @@ public class EnemyCombatant : Combatant
 {
     [SerializeField] private TextMeshProUGUI _statusText;
     [SerializeField] private TextMeshProUGUI _hpText;
-    
-    private int _tickOffset = 1; //TODO OFFSET MECHANIC
+
+    private int _tickOffset;
 
     public EnemyProperties EnemyProperties { get; private set; }
     public EnemyCycleState State { get; private set; }
     public int TicksLeft => _ticksLeft;
+    public int TickOffset => _tickOffset;
     public ActionCyclesProperties CurrentCycle => _cycles.Count > 0 ? _cycles[_cycleIndex] : null;
 
     private readonly List<ActionCyclesProperties> _cycles = new();
     private int _cycleIndex;
     private int _ticksLeft;
 
-    public void Initialize(EnemyProperties enemy, int index)
+    public void Initialize(EnemyProperties enemy, int index, int tickOffset)
     {
         base.Initialize(enemy, index);
         EnemyProperties = enemy;
+        _tickOffset = tickOffset;
 
         _cycles.Clear();
         AddCycle(enemy.cycle1Id);
@@ -47,11 +48,11 @@ public class EnemyCombatant : Combatant
     protected override void HandleTick()
     {
         _statusText.text = State.ToString() + " : " + _ticksLeft.ToString();
-        
+
         if (!IsAlive || _cycles.Count == 0) return;
 
         _ticksLeft--;
-        
+
         if (_ticksLeft <= 0)
         {
             Advance();
@@ -95,20 +96,29 @@ public class EnemyCombatant : Combatant
     {
         if (cycle.actionId == null) return;
 
-
         List<Combatant> targets = new(); //TODO PRIORITY SYSTEM TO PICK TARGETS
         targets.Add(CombatManager.Instance.Heroes[UnityEngine.Random.Range(0, CombatManager.Instance.Heroes.Count)]);
-        
+
         if (CombatManager.Instance.TryExecuteAction(cycle.actionId, this, targets))
         {
             transform.DOPunchScale(Vector3.one * 0.2f, 0.2f);
             Debug.Log("ENEMY ACTION");
+            TryChangeOffset();
         }
     }
 
-    public override void TakeDamage(float amount, List<DamageTypes> damageTypes)
+    private void TryChangeOffset()
     {
-        base.TakeDamage(amount, damageTypes);
+        float chance = _tickOffset == 0 ? 10f : _tickOffset / 2f * 10f; //change offset in % | offset 0 = 10% chance
+        if (Random.value * 100f >= chance) return;
+
+        if (CombatManager.Instance.TryGetFreeOffset(out int newOffset))
+            _tickOffset = newOffset;
+    }
+
+    public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
+    {
+        base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }
 

@@ -16,5 +16,7 @@ MonoBehaviour:
   combatTags: 0
   damageTypes: 00000000i
   damage: 8
+  cooldown: 0
+  critChance: 50
+  displayName: 
   actionTicks: 2
-  critChance: 3

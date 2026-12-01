@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using DG.Tweening;
 
 public class HeroCombatant : Combatant, IDisposable
 {
@@ -58,13 +59,14 @@ public class HeroCombatant : Combatant, IDisposable
         if (CombatManager.Instance.TryExecuteAction(slot.Action, this, targets))
         {
             Debug.Log($"START COOLDOWN: " + slot.Action.cooldown);
+            transform.DOPunchScale(Vector3.one * 0.2f, 0.2f);
             slot.StartCooldown();
         }
     }
 
-    public override void TakeDamage(float amount, List<DamageTypes> damageTypes)
+    public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
-        base.TakeDamage(amount, damageTypes);
+        base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }
 

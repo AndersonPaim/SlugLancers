@@ -19,5 +19,6 @@ public class ActionProperties : ScriptableObject
     public List<DamageTypes> damageTypes = new();
     public float damage;
     public float cooldown;
+    public float critChance;
     public string displayName;
 }

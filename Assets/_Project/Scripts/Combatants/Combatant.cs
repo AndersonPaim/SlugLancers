@@ -49,7 +49,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     protected abstract void HandleTick();
 
-    public virtual void TakeDamage(float amount, List<DamageTypes> damageTypes)
+    public virtual void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
         if (!IsAlive) return;
 
