@@ -95,9 +95,17 @@ public class EnemyCombatant : Combatant
     private void PerformAction(ActionCyclesProperties cycle)
     {
         if (cycle.actionId == null) return;
+        
+        List<Combatant> targets = new();
 
-        List<Combatant> targets = new(); //TODO PRIORITY SYSTEM TO PICK TARGETS
-        targets.Add(CombatManager.Instance.Heroes[UnityEngine.Random.Range(0, CombatManager.Instance.Heroes.Count)]);
+        if (cycle.actionId.combatTags.Contains(CombatTags.Multihit))
+        {
+            targets.AddRange(CombatManager.Instance.Heroes);
+        }
+        else
+        {
+            targets.Add(GetTarget());
+        }
 
         if (CombatManager.Instance.TryExecuteAction(cycle.actionId, this, targets))
         {
@@ -105,6 +113,36 @@ public class EnemyCombatant : Combatant
             Debug.Log("ENEMY ACTION");
             TryChangeOffset();
         }
+    }
+    
+    public Combatant GetTarget()
+    {
+        IReadOnlyList<int> priority = CombatManager.Instance.EnemiesAtkPriority;
+        List<Combatant> candidates = new();
+        int totalWeight = 0;
+
+        foreach (Combatant hero in CombatManager.Instance.Heroes)
+        {
+            if (candidates.Count >= priority.Count) break;
+            if (!hero.IsAlive) continue;
+
+            totalWeight += priority[candidates.Count];
+            candidates.Add(hero);
+        }
+
+        if (candidates.Count == 0) return null;
+
+        if (totalWeight <= 0) return candidates[Random.Range(0, candidates.Count)];
+
+        int roll = Random.Range(0, totalWeight);
+
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            if (roll < priority[i]) return candidates[i];
+            roll -= priority[i];
+        }
+
+        return candidates[^1];
     }
 
     private void TryChangeOffset()

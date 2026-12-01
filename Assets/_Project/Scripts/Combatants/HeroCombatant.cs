@@ -54,7 +54,20 @@ public class HeroCombatant : Combatant, IDisposable
         ActionSlot slot = _slots[index];
         if (!slot.IsReady) return;
         
-        List<Combatant> targets = new() { CombatManager.Instance.SelectedCombatant };
+        List<Combatant> targets = new();
+        
+        if (slot.Action.combatTags.Contains(CombatTags.Multihit))
+        {
+            targets.AddRange(CombatManager.Instance.Enemies);
+        }
+        else if (CombatManager.Instance.SelectedCombatant == null)
+        {
+            return;
+        }
+        else
+        {
+            targets.Add(CombatManager.Instance.SelectedCombatant);
+        }
         
         if (CombatManager.Instance.TryExecuteAction(slot.Action, this, targets))
         {

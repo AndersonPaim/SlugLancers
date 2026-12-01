@@ -9,13 +9,14 @@ public class CombatManager : MonoBehaviour
     public static CombatManager Instance { get; private set; }
 
     [SerializeField] private float _tickDuration = 1f; //duração do tick em segundos
+    [SerializeField] private List<int> _ismPool = new();
+    [SerializeField] private List<int> _enemiesAtkPriority = new();
     [SerializeField] private List<EnemyProperties> _enemies = new();
     [SerializeField] private List<HeroProperties> _heroes = new();
     [SerializeField] private HeroCombatant _heroPrefab;
     [SerializeField] private Transform _heroesPosition;
     [SerializeField] private EnemyCombatant _enemyPrefab;
     [SerializeField] private Transform _enemiesPosition;
-    [SerializeField] private List<int> _ismPool = new();
     
     [Header("Combat values")]
     [SerializeField] private float _critMultiplier = 2f;
@@ -38,6 +39,7 @@ public class CombatManager : MonoBehaviour
     public bool InCombat => _inCombat;
     public IReadOnlyList<Combatant> Heroes => _heroesCombatants;
     public IReadOnlyList<Combatant> Enemies => _enemyCombatants;
+    public IReadOnlyList<int> EnemiesAtkPriority => _enemiesAtkPriority;
 
     private readonly List<Combatant> _heroesCombatants = new();
     private readonly List<Combatant> _enemyCombatants = new();
