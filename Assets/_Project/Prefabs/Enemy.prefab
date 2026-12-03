@@ -170,6 +170,7 @@ MonoBehaviour:
   _selectedBG: {fileID: 2918973963709355064}
   _statusText: {fileID: 6485400304525977166}
   _hpText: {fileID: 6143594086836247206}
+  _backgroundImage: {fileID: 6449905840247539301}
 --- !u!1 &3602103377465265340
 GameObject:
   m_ObjectHideFlags: 0

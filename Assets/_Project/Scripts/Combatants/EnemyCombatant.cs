@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum EnemyCycleState { Idle, Windup, Action }
 
@@ -9,6 +10,7 @@ public class EnemyCombatant : Combatant
 {
     [SerializeField] private TextMeshProUGUI _statusText;
     [SerializeField] private TextMeshProUGUI _hpText;
+    [SerializeField] private Image _backgroundImage;
 
     private int _tickOffset;
 
@@ -83,6 +85,20 @@ public class EnemyCombatant : Combatant
 
     private void SetState(EnemyCycleState state, int ticks)
     {
+        if (state == EnemyCycleState.Action)
+        {
+            _backgroundImage.color = Color.red;
+        }
+        else if (state == EnemyCycleState.Idle)
+        {
+            _backgroundImage.color = Color.green;
+        }
+        else if (state == EnemyCycleState.Windup)
+        {
+            _backgroundImage.color = Color.yellow;
+        }
+        
+    
         State = state;
         _ticksLeft = ticks;
     }
