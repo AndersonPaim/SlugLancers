@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_bolas
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_bolas
-  combatTags: 1
+  combatTags: []
   damageTypes: 02000000i
   damage: 8
   cooldown: 0
+  critChance: 5
   displayName: Throw Bolas

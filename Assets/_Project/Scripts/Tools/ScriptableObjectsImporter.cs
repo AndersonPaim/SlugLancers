@@ -11,7 +11,7 @@ using UnityEngine;
 public class ScriptableObjectsImporter : EditorWindow
 {
     static readonly char[] ListSeparator = { '|' };
-    // Listas de enum aceitam '|' e ',' (o Google Sheets exporta chips como "A, B")
+    // Listas de enum e de referencias aceitam '|' e ',' (o Google Sheets exporta chips como "A, B")
     static readonly char[] EnumListSeparator = { '|', ',' };
 
     static readonly Dictionary<string, string> ColumnAliases =
@@ -207,6 +207,7 @@ public class ScriptableObjectsImporter : EditorWindow
         public string IdField;
         public Dictionary<Type, Dictionary<string, UnityEngine.Object>> Index =
             new Dictionary<Type, Dictionary<string, UnityEngine.Object>>();
+        public List<string> Warnings = new List<string>();
     }
 
     class ColumnMap
@@ -364,6 +365,8 @@ public class ScriptableObjectsImporter : EditorWindow
             }
         }
 
+        foreach (string w in ctx.Warnings.Distinct()) Add(1, w);
+
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
@@ -449,10 +452,36 @@ public class ScriptableObjectsImporter : EditorWindow
         if (p.isArray && p.propertyType != SerializedPropertyType.String)
         {
             var elemType = ElementType(clrType);
-            bool enumList = elemType != null && elemType.IsEnum;
+            bool isRefList = elemType != null && typeof(UnityEngine.Object).IsAssignableFrom(elemType);
+            bool commaList = isRefList || (elemType != null && elemType.IsEnum);
 
-            var parts = raw.Split(enumList ? EnumListSeparator : ListSeparator, StringSplitOptions.RemoveEmptyEntries)
+            var parts = raw.Split(commaList ? EnumListSeparator : ListSeparator, StringSplitOptions.RemoveEmptyEntries)
                            .Select(s => s.Trim()).Where(s => s.Length > 0).ToArray();
+
+            if (isRefList)
+            {
+                var found = new List<UnityEngine.Object>();
+                var missing = new List<string>();
+
+                foreach (string part in parts)
+                {
+                    var obj = ResolveReference(elemType, part, ctx);
+                    if (obj == null) missing.Add(part);
+                    else if (!found.Contains(obj)) found.Add(obj); // sem repetir
+                }
+
+                // atribui o que foi encontrado (nunca deixa elemento nulo) e avisa o que faltou
+                p.arraySize = found.Count;
+                for (int i = 0; i < found.Count; i++)
+                    p.GetArrayElementAtIndex(i).objectReferenceValue = found[i];
+
+                if (missing.Count > 0)
+                {
+                    err = $"no {elemType.Name} asset found with the name(s): {string.Join(", ", missing)}";
+                    return false;
+                }
+                return true;
+            }
 
             p.arraySize = parts.Length;
             for (int i = 0; i < parts.Length; i++)
@@ -613,7 +642,15 @@ public class ScriptableObjectsImporter : EditorWindow
         }
 
         if (typeof(ScriptableObject).IsAssignableFrom(t))
-            return GetIdIndex(t, ctx).TryGetValue(raw, out var a) ? a : null;
+        {
+            var index = GetIdIndex(t, ctx);
+            if (index.TryGetValue(raw, out var a)) return a;
+
+            foreach (var kv in index) // fallback sem diferenciar maiúsculas
+                if (string.Equals(kv.Key, raw, StringComparison.OrdinalIgnoreCase)) return kv.Value;
+
+            return null;
+        }
 
         foreach (string guid in AssetDatabase.FindAssets($"{raw} t:{t.Name}"))
         {
@@ -631,7 +668,10 @@ public class ScriptableObjectsImporter : EditorWindow
         var dict = new Dictionary<string, UnityEngine.Object>(StringComparer.Ordinal);
         var assets = new List<ScriptableObject>();
 
-        foreach (string guid in AssetDatabase.FindAssets("t:" + t.Name))
+        // tipo base abstrato (ex.: CombatTag): varre todos os ScriptableObjects e filtra pelo tipo
+        string filter = t.IsAbstract || t.IsInterface ? "t:ScriptableObject" : "t:" + t.Name;
+
+        foreach (string guid in AssetDatabase.FindAssets(filter))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             if (!File.Exists(path)) continue;
@@ -648,7 +688,15 @@ public class ScriptableObjectsImporter : EditorWindow
                     dict.TryAdd(idp.stringValue, a);
             }
         }
-        foreach (var a in assets) dict.TryAdd(a.name, a);
+
+        foreach (var a in assets)
+        {
+            if (dict.TryAdd(a.name, a)) continue;
+
+            if (dict[a.name] != a)
+                ctx.Warnings.Add($"Duplicate key '{a.name}' among {t.Name} assets: using " +
+                                 $"{AssetDatabase.GetAssetPath(dict[a.name])}, ignoring {AssetDatabase.GetAssetPath(a)}.");
+        }
 
         ctx.Index[t] = dict;
         return dict;

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_dirkbleed
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_dirkbleed
-  combatTags: 5
+  combatTags: []
   damageTypes: 01000000i
   damage: 8
   cooldown: 0
+  critChance: 3
   displayName: Artery Puncture

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_pearlthrust
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_pearlthrust
-  combatTags: 1
+  combatTags: []
   damageTypes: 01000000i
   damage: 12
   cooldown: 0
+  critChance: 7
   displayName: Lance Thrust

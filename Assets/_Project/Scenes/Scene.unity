@@ -554,17 +554,15 @@ MonoBehaviour:
   _enemiesAtkPriority: 320000001e00000014000000i
   _enemies:
   - {fileID: 11400000, guid: 0bf6137a34f19d34aa3cabee410cfd9c, type: 2}
-  - {fileID: 11400000, guid: 0bf6137a34f19d34aa3cabee410cfd9c, type: 2}
-  - {fileID: 11400000, guid: 0bf6137a34f19d34aa3cabee410cfd9c, type: 2}
   _heroes:
-  - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
-  - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
   - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
   _heroPrefab: {fileID: 1184397486434144913, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
   _heroesPosition: {fileID: 469799431}
   _enemyPrefab: {fileID: 1729677321356383053, guid: 27e14da469f87ce438a31c06252ab0f2, type: 3}
   _enemiesPosition: {fileID: 1727194594}
   _critMultiplier: 2
+  _deflectPerfectWindowTicks: 1
+  _hastenedTicks: 3
   _damageColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
   _criticalColor: {r: 1, g: 0.71341777, b: 0, a: 1}

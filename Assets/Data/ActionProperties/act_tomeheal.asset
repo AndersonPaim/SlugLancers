@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_tomeheal
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_tomeheal
-  combatTags: 0
+  combatTags: []
   damageTypes: 07000000i
   damage: 8
   cooldown: 0
+  critChance: 9
   displayName: Curative Psalm

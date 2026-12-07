@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: act_zweiwidesweep
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_zweiwidesweep
-  combatTags: 4
+  combatTags:
+  - {fileID: 11400000, guid: dd927df1b24a68440823f376d4f8fa84, type: 2}
   damageTypes: 00000000i
   damage: 8
   cooldown: 0
+  critChance: 3
   displayName: Wide Sweep

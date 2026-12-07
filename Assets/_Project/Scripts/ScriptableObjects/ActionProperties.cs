@@ -15,10 +15,10 @@ public enum DamageTypes
 public class ActionProperties : ScriptableObject
 {
     public string id;
-    public List<CombatTags> combatTags = new();
+    public List<CombatTag> combatTags = new();
     public List<DamageTypes> damageTypes = new();
     public float damage;
-    public float cooldown;
+    public int cooldown;
     public float critChance;
     public string displayName;
 }

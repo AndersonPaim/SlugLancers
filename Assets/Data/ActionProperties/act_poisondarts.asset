@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: act_poisondarts
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_poisondarts
-  combatTags: 0
+  combatTags:
+  - {fileID: 11400000, guid: 3ef15120c5eb69941afa84e7400ee79c, type: 2}
+  - {fileID: 11400000, guid: dd927df1b24a68440823f376d4f8fa84, type: 2}
+  - {fileID: 11400000, guid: e1695ce53a659ad47aa874a316a0222f, type: 2}
   damageTypes: 01000000i
   damage: 8
   cooldown: 0
+  critChance: 9
   displayName: Poison Darts

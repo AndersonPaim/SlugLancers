@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_potionheal
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_potionheal
-  combatTags: 0
+  combatTags: []
   damageTypes: 07000000i
   damage: 18
   cooldown: 0
+  critChance: 5
   displayName: Potion

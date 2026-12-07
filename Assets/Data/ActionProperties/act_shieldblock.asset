@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_shieldblock
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_shieldblock
-  combatTags: 2
+  combatTags: []
   damageTypes: 
   damage: 0
   cooldown: 8
+  critChance: 0
   displayName: Block

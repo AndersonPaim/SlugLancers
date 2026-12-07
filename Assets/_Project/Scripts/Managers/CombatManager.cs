@@ -17,9 +17,13 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private Transform _heroesPosition;
     [SerializeField] private EnemyCombatant _enemyPrefab;
     [SerializeField] private Transform _enemiesPosition;
-    
+
     [Header("Combat values")]
     [SerializeField] private float _critMultiplier = 2f;
+
+    [Header("Effects (em ticks)")]
+    [SerializeField] private int _deflectPerfectWindowTicks = 1;
+    [SerializeField] private int _hastenedTicks = 3;
 
     [Header("Floating Text")]
     [SerializeField] private Color _damageColor;
@@ -40,6 +44,8 @@ public class CombatManager : MonoBehaviour
     public IReadOnlyList<Combatant> Heroes => _heroesCombatants;
     public IReadOnlyList<Combatant> Enemies => _enemyCombatants;
     public IReadOnlyList<int> EnemiesAtkPriority => _enemiesAtkPriority;
+    public int DeflectPerfectWindowTicks => _deflectPerfectWindowTicks;
+    public int HastenedTicks => _hastenedTicks;
 
     private readonly List<Combatant> _heroesCombatants = new();
     private readonly List<Combatant> _enemyCombatants = new();
@@ -188,8 +194,16 @@ public class CombatManager : MonoBehaviour
     public bool TryExecuteAction(ActionProperties action, Combatant source, List<Combatant> targets)
     {
         if (!_inCombat) return false;
-
-        if (SelectedCombatant != null && source.GetComponent<HeroCombatant>())
+        
+        if (source.HasParried)
+        {
+            Debug.Log("PARRY");
+            source.HasParried = false;
+            SpawnFloatingText(source, "PARRY", Color.blueViolet);
+            return true;
+        }
+        
+        if (action.damage > 0 && SelectedCombatant != null && source.GetComponent<HeroCombatant>())
         {
             if (action.damageTypes.Contains(DamageTypes.Healing) && SelectedCombatant.GetComponent<EnemyCombatant>())
                 return false; //cant heal enemies
@@ -197,7 +211,22 @@ public class CombatManager : MonoBehaviour
                 return false; //cant damage allies
         }
 
-        Execute(action, source, targets);
+        /*if (action.combatTags.Contains(CombatTags.Serrated))
+        {
+            source.AddEffect(EffectType.Bleeding, 10); //TODO GET STATUS EFFECT DURATION
+        }*/
+
+        if (action.damage > 0)
+        {
+            if (targets.Count == 0) return false;
+            Execute(action, source, targets);
+        }
+        
+        foreach (CombatTag tag in action.combatTags)
+        {
+            tag.OnExecute(action, source, targets);
+        }
+
         return true;
     }
 
@@ -208,6 +237,8 @@ public class CombatManager : MonoBehaviour
         foreach (Combatant target in targets)
         {
             if (!target.IsAlive) continue;
+
+            if (!isHeal && target.OnIncomingHit()) continue; // aparado: sem dano nem texto
 
             int hpBefore = target.CurrentHp;
             bool isCrit = false;
@@ -229,11 +260,17 @@ public class CombatManager : MonoBehaviour
             SpawnFloatingText(target, amount, isHeal, isCrit);
         }
     }
-    
-    
 
     //TEMPORARY DAMAGE FEEDBACK
     private void SpawnFloatingText(Combatant target, int amount, bool isHeal, bool isCrit)
+    {
+        string label = isHeal ? $"+{amount}" : amount.ToString();
+        Color color = isHeal ? _healColor : isCrit ? _criticalColor : _damageColor;
+
+        SpawnFloatingText(target, label, color);
+    }
+
+    private void SpawnFloatingText(Combatant target, string label, Color color)
     {
         Canvas canvas = target.GetComponentInParent<Canvas>();
         if (canvas == null) return;
@@ -245,19 +282,16 @@ public class CombatManager : MonoBehaviour
         rect.sizeDelta = new Vector2(200f, 60f);
         rect.position = target.transform.position + Vector3.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
         TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
-        text.text = isHeal ? $"+{amount}" : amount.ToString();
+        text.text = label;
         text.fontSize = _floatingFontSize;
         text.fontStyle = FontStyles.Bold;
         text.alignment = TextAlignmentOptions.Center;
-        if (isCrit) text.color = _criticalColor;
-        if (isHeal) text.color = _healColor;
-        if (!isHeal && !isCrit) text.color = _damageColor;
+        text.color = color;
         text.raycastTarget = false;
         Destroy(go, _floatingLifetime + 0.1f);
 
         StartCoroutine(AnimateFloatingText(rect, text, root.scaleFactor));
     }
-
     private IEnumerator AnimateFloatingText(RectTransform rect, TextMeshProUGUI text, float canvasScale)
     {
         Color baseColor = text.color;

@@ -41,7 +41,16 @@ public class HeroCombatant : Combatant, IDisposable
 
     protected override void HandleTick()
     {
-        foreach (ActionSlot slot in _slots) slot.Tick();
+        float speed = 1;
+
+        Effect effect = Effects.Find((x) => x.Type == EffectType.Hastened);
+
+        if (effect != null)
+        {
+            speed = effect.Value;
+        }
+        
+        foreach (ActionSlot slot in _slots) slot.Tick(speed);
     }
 
     private void HandleButtonPressed(int button)
@@ -53,22 +62,19 @@ public class HeroCombatant : Combatant, IDisposable
 
         ActionSlot slot = _slots[index];
         if (!slot.IsReady) return;
-        
+
         List<Combatant> targets = new();
-        
-        if (slot.Action.combatTags.Contains(CombatTags.Multihit))
-        {
-            targets.AddRange(CombatManager.Instance.Enemies);
-        }
-        else if (CombatManager.Instance.SelectedCombatant == null)
-        {
-            return;
-        }
-        else
+
+        if (CombatManager.Instance.SelectedCombatant != null)
         {
             targets.Add(CombatManager.Instance.SelectedCombatant);
         }
-        
+
+        foreach (CombatTag tag in slot.Action.combatTags)
+        {
+            targets = tag.ResolveTargets(slot.Action, this, targets);
+        }
+
         if (CombatManager.Instance.TryExecuteAction(slot.Action, this, targets))
         {
             Debug.Log($"START COOLDOWN: " + slot.Action.cooldown);

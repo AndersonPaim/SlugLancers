@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: act_swordslash
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_swordslash
-  combatTags: 0
+  combatTags:
+  - {fileID: 11400000, guid: 548a02c6e9525754eb1270ff4c5ce649, type: 2}
   damageTypes: 00000000i
   damage: 12
   cooldown: 4
+  critChance: 5
   displayName: Slash

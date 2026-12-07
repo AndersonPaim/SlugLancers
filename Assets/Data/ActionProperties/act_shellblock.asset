@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_shellblock
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_shellblock
-  combatTags: 2
+  combatTags: []
   damageTypes: 
   damage: 0
   cooldown: 0
+  critChance: 0
   displayName: Block

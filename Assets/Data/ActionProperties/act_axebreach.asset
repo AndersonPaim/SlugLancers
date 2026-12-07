@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: act_axebreach
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_axebreach
-  combatTags: 3
+  combatTags:
+  - {fileID: 11400000, guid: e1695ce53a659ad47aa874a316a0222f, type: 2}
   damageTypes: 0000000002000000i
   damage: 12
   cooldown: 0
+  critChance: 5
   displayName: Skull Splitter

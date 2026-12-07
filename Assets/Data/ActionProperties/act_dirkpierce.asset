@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: act_dirkpierce
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_dirkpierce
-  combatTags: 1
+  combatTags: []
   damageTypes: 01000000i
   damage: 8
   cooldown: 0
+  critChance: 7
   displayName: Coward's Stab

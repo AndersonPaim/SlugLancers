@@ -16,9 +16,13 @@ public class ActionSlot : MonoBehaviour
 
     public void StartCooldown() => RemainingTicks = Action.cooldown;
 
-    public void Tick()
+    public void Tick(float speed = 1f)
     {
-        if (RemainingTicks > 0) RemainingTicks--;
-        _cooldownProgress.fillAmount = RemainingTicks / Action.cooldown;
+        if (RemainingTicks > 0)
+        {
+            RemainingTicks -= speed;
+        }
+        Debug.Log("UPDATE TICK: " + RemainingTicks);
+        _cooldownProgress.fillAmount = Action.cooldown > 0 ? RemainingTicks / Action.cooldown : 0f;
     }
 }

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: act_acidspit
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_acidspit
-  combatTags: 3
+  combatTags:
+  - {fileID: 11400000, guid: e1695ce53a659ad47aa874a316a0222f, type: 2}
   damageTypes: 03000000i
   damage: 18
   cooldown: 0
+  critChance: 3
   displayName: Acidic Spew

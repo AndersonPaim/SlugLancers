@@ -97,8 +97,7 @@ public class EnemyCombatant : Combatant
         {
             _backgroundImage.color = Color.yellow;
         }
-        
-    
+
         State = state;
         _ticksLeft = ticks;
     }
@@ -111,16 +110,17 @@ public class EnemyCombatant : Combatant
     private void PerformAction(ActionCyclesProperties cycle)
     {
         if (cycle.actionId == null) return;
-        
-        List<Combatant> targets = new();
 
-        if (cycle.actionId.combatTags.Contains(CombatTags.Multihit))
-        {
-            targets.AddRange(CombatManager.Instance.Heroes);
-        }
-        else
+        List<Combatant> targets = new();
+        
+        if (CombatManager.Instance.SelectedCombatant != null)
         {
             targets.Add(GetTarget());
+        }
+
+        foreach (CombatTag tag in cycle.actionId.combatTags)
+        {
+            targets = tag.ResolveTargets(cycle.actionId, this, targets);
         }
 
         if (CombatManager.Instance.TryExecuteAction(cycle.actionId, this, targets))
@@ -130,7 +130,7 @@ public class EnemyCombatant : Combatant
             TryChangeOffset();
         }
     }
-    
+
     public Combatant GetTarget()
     {
         IReadOnlyList<int> priority = CombatManager.Instance.EnemiesAtkPriority;
