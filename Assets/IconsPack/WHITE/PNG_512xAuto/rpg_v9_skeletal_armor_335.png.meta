@@ -1,0 +1,353 @@
+fileFormatVersion: 2
+guid: 9bb29ac0f38757248a116b8ff8e28f61
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8393694803568955425
+    second: rpg_v9_skeletal_armor_335_0
+  - first:
+      213: -5075897180399516254
+    second: rpg_v9_skeletal_armor_335_1
+  - first:
+      213: -7162769088420543664
+    second: rpg_v9_skeletal_armor_335_2
+  - first:
+      213: 4170927425150139067
+    second: rpg_v9_skeletal_armor_335_3
+  - first:
+      213: 676490080888164689
+    second: rpg_v9_skeletal_armor_335_4
+  - first:
+      213: 6902883046551379567
+    second: rpg_v9_skeletal_armor_335_5
+  - first:
+      213: -3488366596473479227
+    second: rpg_v9_skeletal_armor_335_6
+  - first:
+      213: -1330875881155237876
+    second: rpg_v9_skeletal_armor_335_7
+  - first:
+      213: 6832333413029465779
+    second: rpg_v9_skeletal_armor_335_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 206
+        width: 165
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12015cfb3f46c7470800000000000000
+      internalID: 8393694803568955425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 0
+        width: 286
+        height: 357
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a541ed586ace89b0800000000000000
+      internalID: -5075897180399516254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_2
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 332
+        width: 98
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0538b8cc67bb89c90800000000000000
+      internalID: -7162769088420543664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_3
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 357
+        width: 85
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba3208056c12e930800000000000000
+      internalID: 4170927425150139067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_4
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 357
+        width: 86
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1511a65f420636900800000000000000
+      internalID: 676490080888164689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_5
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 331
+        width: 96
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ed2cbce87fbcf50800000000000000
+      internalID: 6902883046551379567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_6
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 205
+        width: 165
+        height: 307
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf1cda0015d69fc0800000000000000
+      internalID: -3488366596473479227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_7
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 0
+        width: 202
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c086b97ff67c78de0800000000000000
+      internalID: -1330875881155237876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v9_skeletal_armor_335_8
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 228
+        width: 137
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be47a63a0351de50800000000000000
+      internalID: 6832333413029465779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v9_skeletal_armor_335_0: 8393694803568955425
+      rpg_v9_skeletal_armor_335_1: -5075897180399516254
+      rpg_v9_skeletal_armor_335_2: -7162769088420543664
+      rpg_v9_skeletal_armor_335_3: 4170927425150139067
+      rpg_v9_skeletal_armor_335_4: 676490080888164689
+      rpg_v9_skeletal_armor_335_5: 6902883046551379567
+      rpg_v9_skeletal_armor_335_6: -3488366596473479227
+      rpg_v9_skeletal_armor_335_7: -1330875881155237876
+      rpg_v9_skeletal_armor_335_8: 6832333413029465779
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

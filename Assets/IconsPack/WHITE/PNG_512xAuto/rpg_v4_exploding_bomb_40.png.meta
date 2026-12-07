@@ -1,0 +1,561 @@
+fileFormatVersion: 2
+guid: d48b355be1b53784bace7bf41c4fdcdb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9104595000302951971
+    second: rpg_v4_exploding_bomb_40_0
+  - first:
+      213: -8379830309285692771
+    second: rpg_v4_exploding_bomb_40_1
+  - first:
+      213: 416824373307727492
+    second: rpg_v4_exploding_bomb_40_2
+  - first:
+      213: 2189650101508348318
+    second: rpg_v4_exploding_bomb_40_3
+  - first:
+      213: 7875623572278290562
+    second: rpg_v4_exploding_bomb_40_4
+  - first:
+      213: -7719240091947871759
+    second: rpg_v4_exploding_bomb_40_5
+  - first:
+      213: -7173930585513565722
+    second: rpg_v4_exploding_bomb_40_6
+  - first:
+      213: 1475036746418720080
+    second: rpg_v4_exploding_bomb_40_7
+  - first:
+      213: -5016457190462567752
+    second: rpg_v4_exploding_bomb_40_8
+  - first:
+      213: -7694830615762995946
+    second: rpg_v4_exploding_bomb_40_9
+  - first:
+      213: -4977984392879353348
+    second: rpg_v4_exploding_bomb_40_10
+  - first:
+      213: 3471221874951436702
+    second: rpg_v4_exploding_bomb_40_11
+  - first:
+      213: -8061896439809921422
+    second: rpg_v4_exploding_bomb_40_12
+  - first:
+      213: 8154260717413751990
+    second: rpg_v4_exploding_bomb_40_13
+  - first:
+      213: 527297548905715728
+    second: rpg_v4_exploding_bomb_40_14
+  - first:
+      213: -1493604429670348807
+    second: rpg_v4_exploding_bomb_40_15
+  - first:
+      213: -6226323139951706261
+    second: rpg_v4_exploding_bomb_40_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_0
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 297
+        width: 104
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32edad02ae40a5e70800000000000000
+      internalID: 9104595000302951971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_1
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 201
+        width: 364
+        height: 288
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a79f06bbcd4bb80800000000000000
+      internalID: -8379830309285692771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_2
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 455
+        width: 47
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e5bb02f8bd8c500800000000000000
+      internalID: 416824373307727492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_3
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 480
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e999dc28a23336e10800000000000000
+      internalID: 2189650101508348318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_4
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 460
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288275289e5db4d60800000000000000
+      internalID: 7875623572278290562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 416
+        width: 62
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f15e7fd800cfd490800000000000000
+      internalID: -7719240091947871759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_6
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 367
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1672f3424117c90800000000000000
+      internalID: -7173930585513565722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_7
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 316
+        width: 48
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d8fe41b12687410800000000000000
+      internalID: 1475036746418720080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_8
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 293
+        width: 62
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba468b73c6f16ab0800000000000000
+      internalID: -5016457190462567752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 243
+        width: 44
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61575ace258763590800000000000000
+      internalID: -7694830615762995946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 20
+        width: 280
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1dcf4b195aaeab0800000000000000
+      internalID: -4977984392879353348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_11
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 199
+        width: 94
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99bb0967e14c2030800000000000000
+      internalID: 3471221874951436702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_12
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 83
+        width: 200
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ea429d6e36e1090800000000000000
+      internalID: -8061896439809921422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_13
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 159
+        width: 41
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc5e5b5be0c92170800000000000000
+      internalID: 8154260717413751990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_14
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 0
+        width: 82
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0189575b356515700800000000000000
+      internalID: 527297548905715728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_15
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 23
+        width: 44
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f78c864fa6a54be0800000000000000
+      internalID: -1493604429670348807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v4_exploding_bomb_40_16
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 1
+        width: 52
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f326ab718a799a0800000000000000
+      internalID: -6226323139951706261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v4_exploding_bomb_40_0: 9104595000302951971
+      rpg_v4_exploding_bomb_40_1: -8379830309285692771
+      rpg_v4_exploding_bomb_40_10: -4977984392879353348
+      rpg_v4_exploding_bomb_40_11: 3471221874951436702
+      rpg_v4_exploding_bomb_40_12: -8061896439809921422
+      rpg_v4_exploding_bomb_40_13: 8154260717413751990
+      rpg_v4_exploding_bomb_40_14: 527297548905715728
+      rpg_v4_exploding_bomb_40_15: -1493604429670348807
+      rpg_v4_exploding_bomb_40_16: -6226323139951706261
+      rpg_v4_exploding_bomb_40_2: 416824373307727492
+      rpg_v4_exploding_bomb_40_3: 2189650101508348318
+      rpg_v4_exploding_bomb_40_4: 7875623572278290562
+      rpg_v4_exploding_bomb_40_5: -7719240091947871759
+      rpg_v4_exploding_bomb_40_6: -7173930585513565722
+      rpg_v4_exploding_bomb_40_7: 1475036746418720080
+      rpg_v4_exploding_bomb_40_8: -5016457190462567752
+      rpg_v4_exploding_bomb_40_9: -7694830615762995946
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

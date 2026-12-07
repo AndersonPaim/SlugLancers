@@ -23,6 +23,8 @@ public class EnemyCombatant : Combatant
     private readonly List<ActionCyclesProperties> _cycles = new();
     private int _cycleIndex;
     private int _ticksLeft;
+    private float _previousHp;
+    private Tween _hpFlashTween;
 
     public void Initialize(EnemyProperties enemy, int index, int tickOffset)
     {
@@ -113,10 +115,7 @@ public class EnemyCombatant : Combatant
 
         List<Combatant> targets = new();
         
-        if (CombatManager.Instance.SelectedCombatant != null)
-        {
-            targets.Add(GetTarget());
-        }
+        targets.Add(GetTarget());
 
         foreach (CombatTag tag in cycle.actionId.combatTags)
         {
@@ -182,8 +181,16 @@ public class EnemyCombatant : Combatant
         UpdateUI();
     }
 
-    private void UpdateUI()
+    protected void UpdateUI()
     {
+        if (CurrentHp != _previousHp)
+        {
+            _hpFlashTween?.Kill();
+            _hpText.color = CurrentHp > _previousHp ? Color.green : Color.red;
+            _hpFlashTween = _hpText.DOColor(Color.white, 0.3f);
+        }
+        
         _hpText.text = CurrentHp.ToString();
+        _previousHp = CurrentHp;
     }
 }

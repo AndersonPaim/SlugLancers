@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efea06a2cf0cb364a8bb0c74cd786723, type: 3}
+  m_Name: EffectIcons
+  m_EditorClassIdentifier: Assembly-CSharp::EffectIconSet
+  _effects:
+  - type: 1
+    sprite: {fileID: -452520373941266805, guid: a4b746dfa5d40bf44ae65dcbcf8515eb, type: 3}

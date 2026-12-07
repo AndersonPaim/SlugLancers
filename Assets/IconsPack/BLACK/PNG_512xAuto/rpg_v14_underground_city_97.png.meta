@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: 5e5ebd00786f739419a3d04354ca4f47
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1691798750595007749
+    second: rpg_v14_underground_city_97_0
+  - first:
+      213: 1172552353544771746
+    second: rpg_v14_underground_city_97_1
+  - first:
+      213: -8546196294943269371
+    second: rpg_v14_underground_city_97_2
+  - first:
+      213: 7259023594950630684
+    second: rpg_v14_underground_city_97_3
+  - first:
+      213: 2736958482930721114
+    second: rpg_v14_underground_city_97_4
+  - first:
+      213: 8265151595100054026
+    second: rpg_v14_underground_city_97_5
+  - first:
+      213: -3497090134769099524
+    second: rpg_v14_underground_city_97_6
+  - first:
+      213: 4918384205009730606
+    second: rpg_v14_underground_city_97_7
+  - first:
+      213: 1402889886483236326
+    second: rpg_v14_underground_city_97_8
+  - first:
+      213: 1889476422179628901
+    second: rpg_v14_underground_city_97_9
+  - first:
+      213: -2171825352788805125
+    second: rpg_v14_underground_city_97_10
+  - first:
+      213: 6468150878593954976
+    second: rpg_v14_underground_city_97_11
+  - first:
+      213: 2266850868854594725
+    second: rpg_v14_underground_city_97_12
+  - first:
+      213: 4866518692890095749
+    second: rpg_v14_underground_city_97_13
+  - first:
+      213: -3727373736042623233
+    second: rpg_v14_underground_city_97_14
+  - first:
+      213: -2135689940633662052
+    second: rpg_v14_underground_city_97_15
+  - first:
+      213: 1378771781456688402
+    second: rpg_v14_underground_city_97_16
+  - first:
+      213: 4895803278955440109
+    second: rpg_v14_underground_city_97_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 230
+        width: 505
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfab557fff58588e0800000000000000
+      internalID: -1691798750595007749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 148
+        width: 64
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a89591372eb54010800000000000000
+      internalID: 1172552353544771746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 200
+        width: 92
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e952bdfbfc56980800000000000000
+      internalID: -8546196294943269371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_3
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 50
+        width: 56
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d1639ef7b3db460800000000000000
+      internalID: 7259023594950630684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_4
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 192
+        width: 79
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51e31c3d31abf520800000000000000
+      internalID: 2736958482930721114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_5
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 48
+        width: 104
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0221b8c597b3b270800000000000000
+      internalID: 8265151595100054026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_6
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 173
+        width: 58
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc90910d07d77fc0800000000000000
+      internalID: -3497090134769099524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_7
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 9
+        width: 165
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c3f70306c914440800000000000000
+      internalID: 4918384205009730606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_8
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 176
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e542de3be0187310800000000000000
+      internalID: 1402889886483236326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_9
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 107
+        width: 47
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5672e7b8bc4c83a10800000000000000
+      internalID: 1889476422179628901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_10
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 14
+        width: 135
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9f5d439502cd1e0800000000000000
+      internalID: -2171825352788805125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_11
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 151
+        width: 68
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4393054fc73c950800000000000000
+      internalID: 6468150878593954976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_12
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 143
+        width: 122
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac1ddcdad8757f10800000000000000
+      internalID: 2266850868854594725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_13
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 115
+        width: 82
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580338e97f8598340800000000000000
+      internalID: 4866518692890095749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_14
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 50
+        width: 41
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe0f06e555b54cc0800000000000000
+      internalID: -3727373736042623233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_15
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 0
+        width: 173
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9dc72a70518c52e0800000000000000
+      internalID: -2135689940633662052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_16
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 35
+        width: 121
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215fe0451a1622310800000000000000
+      internalID: 1378771781456688402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v14_underground_city_97_17
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 5
+        width: 93
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7e454a42361f340800000000000000
+      internalID: 4895803278955440109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v14_underground_city_97_0: -1691798750595007749
+      rpg_v14_underground_city_97_1: 1172552353544771746
+      rpg_v14_underground_city_97_10: -2171825352788805125
+      rpg_v14_underground_city_97_11: 6468150878593954976
+      rpg_v14_underground_city_97_12: 2266850868854594725
+      rpg_v14_underground_city_97_13: 4866518692890095749
+      rpg_v14_underground_city_97_14: -3727373736042623233
+      rpg_v14_underground_city_97_15: -2135689940633662052
+      rpg_v14_underground_city_97_16: 1378771781456688402
+      rpg_v14_underground_city_97_17: 4895803278955440109
+      rpg_v14_underground_city_97_2: -8546196294943269371
+      rpg_v14_underground_city_97_3: 7259023594950630684
+      rpg_v14_underground_city_97_4: 2736958482930721114
+      rpg_v14_underground_city_97_5: 8265151595100054026
+      rpg_v14_underground_city_97_6: -3497090134769099524
+      rpg_v14_underground_city_97_7: 4918384205009730606
+      rpg_v14_underground_city_97_8: 1402889886483236326
+      rpg_v14_underground_city_97_9: 1889476422179628901
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

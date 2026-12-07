@@ -1,0 +1,483 @@
+fileFormatVersion: 2
+guid: 2f851dc926ef5df41a15f3b87d5252ce
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -396241014718169689
+    second: rpg_v5_heart_potion_01_0
+  - first:
+      213: 6008301249425208112
+    second: rpg_v5_heart_potion_01_1
+  - first:
+      213: 6747859397614962133
+    second: rpg_v5_heart_potion_01_2
+  - first:
+      213: 77925965072441361
+    second: rpg_v5_heart_potion_01_3
+  - first:
+      213: -3315638729462598013
+    second: rpg_v5_heart_potion_01_4
+  - first:
+      213: 1940857041147084643
+    second: rpg_v5_heart_potion_01_5
+  - first:
+      213: -9021834744703246760
+    second: rpg_v5_heart_potion_01_6
+  - first:
+      213: 6334255767605431147
+    second: rpg_v5_heart_potion_01_7
+  - first:
+      213: -6450914983901877359
+    second: rpg_v5_heart_potion_01_8
+  - first:
+      213: 671913295444443916
+    second: rpg_v5_heart_potion_01_9
+  - first:
+      213: -9113508249405562619
+    second: rpg_v5_heart_potion_01_10
+  - first:
+      213: -2249803073677164017
+    second: rpg_v5_heart_potion_01_11
+  - first:
+      213: 3892177876395859360
+    second: rpg_v5_heart_potion_01_12
+  - first:
+      213: -7105373282527669525
+    second: rpg_v5_heart_potion_01_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 392
+        width: 26
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad784085e4408af0800000000000000
+      internalID: -396241014718169689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_1
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 396
+        width: 143
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033768b2726c16350800000000000000
+      internalID: 6008301249425208112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_2
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 445
+        width: 105
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d50f15de5635ad50800000000000000
+      internalID: 6747859397614962133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_3
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 392
+        width: 23
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1102cea9049d41100800000000000000
+      internalID: 77925965072441361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 154
+        width: 64
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386bade742c7cf1d0800000000000000
+      internalID: -3315638729462598013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_5
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 259
+        width: 97
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f3361223f4fea10800000000000000
+      internalID: 1940857041147084643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_6
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 0
+        width: 340
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e9fa379110cc280800000000000000
+      internalID: -9021834744703246760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_7
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 257
+        width: 99
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b47907f0cc7e750800000000000000
+      internalID: 6334255767605431147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_8
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 150
+        width: 78
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ba844200fb976a0800000000000000
+      internalID: -6450914983901877359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 98
+        width: 86
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0304de059d135900800000000000000
+      internalID: 671913295444443916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_10
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 101
+        width: 89
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501e6985880568180800000000000000
+      internalID: -9113508249405562619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_11
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 47
+        width: 61
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0204e2460817c0e0800000000000000
+      internalID: -2249803073677164017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_12
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 50
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad953d282bc30630800000000000000
+      internalID: 3892177876395859360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v5_heart_potion_01_13
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 47
+        width: 33
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2136a35a4a46d90800000000000000
+      internalID: -7105373282527669525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v5_heart_potion_01_0: -396241014718169689
+      rpg_v5_heart_potion_01_1: 6008301249425208112
+      rpg_v5_heart_potion_01_10: -9113508249405562619
+      rpg_v5_heart_potion_01_11: -2249803073677164017
+      rpg_v5_heart_potion_01_12: 3892177876395859360
+      rpg_v5_heart_potion_01_13: -7105373282527669525
+      rpg_v5_heart_potion_01_2: 6747859397614962133
+      rpg_v5_heart_potion_01_3: 77925965072441361
+      rpg_v5_heart_potion_01_4: -3315638729462598013
+      rpg_v5_heart_potion_01_5: 1940857041147084643
+      rpg_v5_heart_potion_01_6: -9021834744703246760
+      rpg_v5_heart_potion_01_7: 6334255767605431147
+      rpg_v5_heart_potion_01_8: -6450914983901877359
+      rpg_v5_heart_potion_01_9: 671913295444443916
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

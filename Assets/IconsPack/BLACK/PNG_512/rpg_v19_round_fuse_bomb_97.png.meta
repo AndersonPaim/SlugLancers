@@ -1,0 +1,353 @@
+fileFormatVersion: 2
+guid: 93b184ea5ebd88546be7a26726a1d801
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5652731904602847057
+    second: rpg_v19_round_fuse_bomb_97_0
+  - first:
+      213: -9151627842170798998
+    second: rpg_v19_round_fuse_bomb_97_1
+  - first:
+      213: 5189418795319843938
+    second: rpg_v19_round_fuse_bomb_97_2
+  - first:
+      213: -2649494936007599449
+    second: rpg_v19_round_fuse_bomb_97_3
+  - first:
+      213: -2564289951047550734
+    second: rpg_v19_round_fuse_bomb_97_4
+  - first:
+      213: -8366809957652137373
+    second: rpg_v19_round_fuse_bomb_97_5
+  - first:
+      213: -1474188868682824039
+    second: rpg_v19_round_fuse_bomb_97_6
+  - first:
+      213: 8794883369822092234
+    second: rpg_v19_round_fuse_bomb_97_7
+  - first:
+      213: 7238184616386795643
+    second: rpg_v19_round_fuse_bomb_97_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_0
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 400
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157be50c7b9827e40800000000000000
+      internalID: 5652731904602847057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_1
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 414
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cb5d607f2eef080800000000000000
+      internalID: -9151627842170798998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_2
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 397
+        width: 69
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c56cd46e4840840800000000000000
+      internalID: 5189418795319843938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_3
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 329
+        width: 89
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa1211b46a1b3bd0800000000000000
+      internalID: -2649494936007599449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_4
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 342
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8f4be20efc96cd0800000000000000
+      internalID: -2564289951047550734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_5
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 372
+        width: 42
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a71fa3cae13eb80800000000000000
+      internalID: -8366809957652137373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_6
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 51
+        width: 282
+        height: 283
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9964356d801aa8be0800000000000000
+      internalID: -1474188868682824039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_7
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 267
+        width: 93
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb7c3bd3d3bd0a70800000000000000
+      internalID: 8794883369822092234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v19_round_fuse_bomb_97_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 305
+        width: 82
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b789e6e1f82337460800000000000000
+      internalID: 7238184616386795643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v19_round_fuse_bomb_97_0: 5652731904602847057
+      rpg_v19_round_fuse_bomb_97_1: -9151627842170798998
+      rpg_v19_round_fuse_bomb_97_2: 5189418795319843938
+      rpg_v19_round_fuse_bomb_97_3: -2649494936007599449
+      rpg_v19_round_fuse_bomb_97_4: -2564289951047550734
+      rpg_v19_round_fuse_bomb_97_5: -8366809957652137373
+      rpg_v19_round_fuse_bomb_97_6: -1474188868682824039
+      rpg_v19_round_fuse_bomb_97_7: 8794883369822092234
+      rpg_v19_round_fuse_bomb_97_8: 7238184616386795643
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

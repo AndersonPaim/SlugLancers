@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UI;
 
 public class HeroCombatant : Combatant, IDisposable
 {
@@ -14,9 +15,12 @@ public class HeroCombatant : Combatant, IDisposable
     public IReadOnlyList<ActionSlot> Slots => _slots;
 
     [SerializeField] private TextMeshProUGUI _hpText;
+    [SerializeField] private Image _hpBar;
 
     private List<ActionSlot> _slots = new();
     private int _inputValue;
+    private float _previousHp;
+    private Tween _hpFlashTween;
 
     public void Initialize(HeroProperties hero, int input)
     {
@@ -98,5 +102,16 @@ public class HeroCombatant : Combatant, IDisposable
     private void UpdateUI()
     {
         _hpText.text = CurrentHp.ToString();
+        _hpBar.fillAmount = CurrentHp / MaxHp;
+        
+        if (CurrentHp != _previousHp)
+        {
+            _hpFlashTween?.Kill();
+            _hpText.color = CurrentHp > _previousHp ? Color.green : Color.red;
+            _hpFlashTween = _hpText.DOColor(Color.white, 0.3f);
+        }
+        
+        _hpText.text = CurrentHp.ToString();
+        _previousHp = CurrentHp;
     }
 }

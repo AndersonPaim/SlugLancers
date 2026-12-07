@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 027fbcbfb63bdd64c8008492e19f1edf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3379247768393708162
+    second: rpg_v10_latch_chest_262_0
+  - first:
+      213: -3232628006948279408
+    second: rpg_v10_latch_chest_262_1
+  - first:
+      213: 7300241812793879414
+    second: rpg_v10_latch_chest_262_2
+  - first:
+      213: 8900805490660648145
+    second: rpg_v10_latch_chest_262_3
+  - first:
+      213: 2571949371637139672
+    second: rpg_v10_latch_chest_262_4
+  - first:
+      213: 3604003130475379961
+    second: rpg_v10_latch_chest_262_5
+  - first:
+      213: 1433508978776047644
+    second: rpg_v10_latch_chest_262_6
+  - first:
+      213: -1589732270293171150
+    second: rpg_v10_latch_chest_262_7
+  - first:
+      213: 2687523049707357285
+    second: rpg_v10_latch_chest_262_8
+  - first:
+      213: 8907324212717271548
+    second: rpg_v10_latch_chest_262_9
+  - first:
+      213: -1184102825627510476
+    second: rpg_v10_latch_chest_262_10
+  - first:
+      213: 8138724908444460343
+    second: rpg_v10_latch_chest_262_11
+  - first:
+      213: 8823699978043907181
+    second: rpg_v10_latch_chest_262_12
+  - first:
+      213: -416758227819647425
+    second: rpg_v10_latch_chest_262_13
+  - first:
+      213: 3865981117817771485
+    second: rpg_v10_latch_chest_262_14
+  - first:
+      213: -2025416913494090254
+    second: rpg_v10_latch_chest_262_15
+  - first:
+      213: -6491673946513979101
+    second: rpg_v10_latch_chest_262_16
+  - first:
+      213: 2274737236952513437
+    second: rpg_v10_latch_chest_262_17
+  - first:
+      213: -8645614164942343590
+    second: rpg_v10_latch_chest_262_18
+  - first:
+      213: 5008493881659290887
+    second: rpg_v10_latch_chest_262_19
+  - first:
+      213: -5090788133269440158
+    second: rpg_v10_latch_chest_262_20
+  - first:
+      213: 6630290516928443554
+    second: rpg_v10_latch_chest_262_21
+  - first:
+      213: -753986411939558251
+    second: rpg_v10_latch_chest_262_22
+  - first:
+      213: -5931996624697231040
+    second: rpg_v10_latch_chest_262_23
+  - first:
+      213: -7061382901222913363
+    second: rpg_v10_latch_chest_262_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 231
+        width: 156
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d8cd40f008a11d0800000000000000
+      internalID: -3379247768393708162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_1
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 294
+        width: 151
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b6ed274f56323d0800000000000000
+      internalID: -3232628006948279408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 293
+        width: 146
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b680a104baf4560800000000000000
+      internalID: 7300241812793879414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_3
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 311
+        width: 168
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4acad6f63068b70800000000000000
+      internalID: 8900805490660648145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_4
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 326
+        width: 142
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d888b4a35661b320800000000000000
+      internalID: 2571949371637139672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_5
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 332
+        width: 139
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc716990cdf30230800000000000000
+      internalID: 3604003130475379961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_6
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 348
+        width: 142
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10874632d8d4e310800000000000000
+      internalID: 1433508978776047644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_7
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 269
+        width: 149
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23443354ce220f9e0800000000000000
+      internalID: -1589732270293171150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_8
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 197
+        width: 113
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5644b7f79fffb4520800000000000000
+      internalID: 2687523049707357285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_9
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 324
+        width: 27
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9bf3ead2c2d9b70800000000000000
+      internalID: 8907324212717271548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_10
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 187
+        width: 156
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4399fe4f0c8319fe0800000000000000
+      internalID: -1184102825627510476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_11
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 71
+        width: 46
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735a474fe2f82f070800000000000000
+      internalID: 8138724908444460343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_12
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 225
+        width: 186
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cddeb4164147a70800000000000000
+      internalID: 8823699978043907181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_13
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 182
+        width: 173
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ea6919990673af0800000000000000
+      internalID: -416758227819647425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_14
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 99
+        width: 167
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd555e30859b6a530800000000000000
+      internalID: 3865981117817771485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_15
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 232
+        width: 125
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fddd1d5c0644e3e0800000000000000
+      internalID: -2025416913494090254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_16
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 132
+        width: 54
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3294064a0f0f8e5a0800000000000000
+      internalID: -6491673946513979101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_17
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 74
+        width: 170
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b78e5077d719f10800000000000000
+      internalID: 2274737236952513437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_18
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 37
+        width: 72
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52b68139bb940880800000000000000
+      internalID: -8645614164942343590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_19
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 0
+        width: 111
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705f40436aeb18540800000000000000
+      internalID: 5008493881659290887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_20
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 79
+        width: 98
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26973b93a23e959b0800000000000000
+      internalID: -5090788133269440158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_21
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 23
+        width: 93
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a4392ba816830c50800000000000000
+      internalID: 6630290516928443554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_22
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 32
+        width: 54
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c0fd66a5d4985f0800000000000000
+      internalID: -753986411939558251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_23
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 57
+        width: 99
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049fa18bf705dada0800000000000000
+      internalID: -5931996624697231040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v10_latch_chest_262_24
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 72
+        width: 57
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa47950aade00e90800000000000000
+      internalID: -7061382901222913363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v10_latch_chest_262_0: -3379247768393708162
+      rpg_v10_latch_chest_262_1: -3232628006948279408
+      rpg_v10_latch_chest_262_10: -1184102825627510476
+      rpg_v10_latch_chest_262_11: 8138724908444460343
+      rpg_v10_latch_chest_262_12: 8823699978043907181
+      rpg_v10_latch_chest_262_13: -416758227819647425
+      rpg_v10_latch_chest_262_14: 3865981117817771485
+      rpg_v10_latch_chest_262_15: -2025416913494090254
+      rpg_v10_latch_chest_262_16: -6491673946513979101
+      rpg_v10_latch_chest_262_17: 2274737236952513437
+      rpg_v10_latch_chest_262_18: -8645614164942343590
+      rpg_v10_latch_chest_262_19: 5008493881659290887
+      rpg_v10_latch_chest_262_2: 7300241812793879414
+      rpg_v10_latch_chest_262_20: -5090788133269440158
+      rpg_v10_latch_chest_262_21: 6630290516928443554
+      rpg_v10_latch_chest_262_22: -753986411939558251
+      rpg_v10_latch_chest_262_23: -5931996624697231040
+      rpg_v10_latch_chest_262_24: -7061382901222913363
+      rpg_v10_latch_chest_262_3: 8900805490660648145
+      rpg_v10_latch_chest_262_4: 2571949371637139672
+      rpg_v10_latch_chest_262_5: 3604003130475379961
+      rpg_v10_latch_chest_262_6: 1433508978776047644
+      rpg_v10_latch_chest_262_7: -1589732270293171150
+      rpg_v10_latch_chest_262_8: 2687523049707357285
+      rpg_v10_latch_chest_262_9: 8907324212717271548
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

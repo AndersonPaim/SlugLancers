@@ -1,0 +1,535 @@
+fileFormatVersion: 2
+guid: 9ef9da581aa7ed14987e6486379947e1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5901951383246085611
+    second: rpg_v16_war_horse_01_0
+  - first:
+      213: 4315639986637465803
+    second: rpg_v16_war_horse_01_1
+  - first:
+      213: 2501591554444138015
+    second: rpg_v16_war_horse_01_2
+  - first:
+      213: -2797565109887088261
+    second: rpg_v16_war_horse_01_3
+  - first:
+      213: -4979417905709950248
+    second: rpg_v16_war_horse_01_4
+  - first:
+      213: 3732103169035394089
+    second: rpg_v16_war_horse_01_5
+  - first:
+      213: 5832993657653580288
+    second: rpg_v16_war_horse_01_6
+  - first:
+      213: -2258247358283700238
+    second: rpg_v16_war_horse_01_7
+  - first:
+      213: 3710109490577561056
+    second: rpg_v16_war_horse_01_8
+  - first:
+      213: 2217345216677567985
+    second: rpg_v16_war_horse_01_9
+  - first:
+      213: -4127441336929628735
+    second: rpg_v16_war_horse_01_10
+  - first:
+      213: -6710678952061446142
+    second: rpg_v16_war_horse_01_11
+  - first:
+      213: 2316371825267525164
+    second: rpg_v16_war_horse_01_12
+  - first:
+      213: 2553110293286471269
+    second: rpg_v16_war_horse_01_13
+  - first:
+      213: 504422866375618485
+    second: rpg_v16_war_horse_01_14
+  - first:
+      213: 2669208065573285854
+    second: rpg_v16_war_horse_01_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_0
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 301
+        width: 202
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512edff9c7e081ea0800000000000000
+      internalID: -5901951383246085611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_1
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 382
+        width: 40
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc86ffdd3bb34eb30800000000000000
+      internalID: 4315639986637465803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_2
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 409
+        width: 62
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1692c7c34077b220800000000000000
+      internalID: 2501591554444138015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 372
+        width: 99
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79472dca5d0d29d0800000000000000
+      internalID: -2797565109887088261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 98
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da50fdfbcd85eab0800000000000000
+      internalID: -4979417905709950248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_5
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 232
+        width: 105
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92cd6770f081bc330800000000000000
+      internalID: 3732103169035394089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 274
+        width: 125
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0025c8db3d4f2f050800000000000000
+      internalID: 5832993657653580288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_7
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 21
+        width: 135
+        height: 277
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7298a0ef719a0e0800000000000000
+      internalID: -2258247358283700238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_8
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 291
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e55ea7bce4fc7330800000000000000
+      internalID: 3710109490577561056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_9
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 277
+        width: 146
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd5a700ab795ce10800000000000000
+      internalID: 2217345216677567985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_10
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 186
+        width: 137
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdcb01e8f168b6c0800000000000000
+      internalID: -4127441336929628735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_11
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 12
+        width: 186
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208dfac3c01eed2a0800000000000000
+      internalID: -6710678952061446142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_12
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 187
+        width: 46
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c264bc407e7652020800000000000000
+      internalID: 2316371825267525164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_13
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 77
+        width: 97
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566cbb7e8487e6320800000000000000
+      internalID: 2553110293286471269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_14
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 24
+        width: 49
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf27e6ace1100700800000000000000
+      internalID: 504422866375618485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v16_war_horse_01_15
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 0
+        width: 50
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf6a14f79eea0520800000000000000
+      internalID: 2669208065573285854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v16_war_horse_01_0: -5901951383246085611
+      rpg_v16_war_horse_01_1: 4315639986637465803
+      rpg_v16_war_horse_01_10: -4127441336929628735
+      rpg_v16_war_horse_01_11: -6710678952061446142
+      rpg_v16_war_horse_01_12: 2316371825267525164
+      rpg_v16_war_horse_01_13: 2553110293286471269
+      rpg_v16_war_horse_01_14: 504422866375618485
+      rpg_v16_war_horse_01_15: 2669208065573285854
+      rpg_v16_war_horse_01_2: 2501591554444138015
+      rpg_v16_war_horse_01_3: -2797565109887088261
+      rpg_v16_war_horse_01_4: -4979417905709950248
+      rpg_v16_war_horse_01_5: 3732103169035394089
+      rpg_v16_war_horse_01_6: 5832993657653580288
+      rpg_v16_war_horse_01_7: -2258247358283700238
+      rpg_v16_war_horse_01_8: 3710109490577561056
+      rpg_v16_war_horse_01_9: 2217345216677567985
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -10,6 +10,7 @@ public class Effect
 {
     public EffectType Type;
     public int TicksLeft;
+    public int TotalTicks;
     public int Age;
     public float Value;
 }
@@ -27,11 +28,15 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public event Action<Combatant, float> OnHpChanged;
     public event Action<Combatant> OnDied;
+    public event Action<Effect> OnEffectAdded;
+    public event Action<Effect> OnEffectUpdated;
+    public event Action<Effect> OnEffectRemoved;
 
     public bool HasParried = false;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if(!IsAlive) return;
         CombatManager.Instance.SelectedCombatant = this;
         _selectedBG.enabled = true;
     }
@@ -73,19 +78,30 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         if (existing != null)
         {
             existing.TicksLeft = ticks;
+            existing.TotalTicks = ticks;
             existing.Age = 0;
             existing.Value = value;
+            OnEffectUpdated?.Invoke(existing);
             return;
         }
 
-        Effects.Add(new Effect { Type = type, TicksLeft = ticks, Value = value });
+        Effect effect = new Effect { Type = type, TicksLeft = ticks, TotalTicks = ticks, Value = value };
+        Effects.Add(effect);
+        OnEffectAdded?.Invoke(effect);
     }
 
     private void TickEffects()
     {
         if (!IsAlive) return;
 
-        Effects.RemoveAll(e => e.TicksLeft <= 0);
+        for (int i = Effects.Count - 1; i >= 0; i--)
+        {
+            if (Effects[i].TicksLeft > 0) continue;
+
+            Effect expired = Effects[i];
+            Effects.RemoveAt(i);
+            OnEffectRemoved?.Invoke(expired);
+        }
 
         for (int i = 0; i < Effects.Count; i++)
         {
@@ -95,8 +111,20 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
             switch (effect.Type)
             {
-                // case EffectType TakeDamage(effect.Value, poisonTypes); break;
+                // case EffectType.Poison: TakeDamage(effect.Value,)
             }
+
+            OnEffectUpdated?.Invoke(effect);
+        }
+    }
+    
+    private void ClearEffects()
+    {
+        for (int i = Effects.Count - 1; i >= 0; i--)
+        {
+            Effect effect = Effects[i];
+            Effects.RemoveAt(i);
+            OnEffectRemoved?.Invoke(effect);
         }
     }
 
@@ -115,7 +143,16 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         CurrentHp -= final;
         OnHpChanged?.Invoke(this, -final);
 
-        if (!IsAlive) OnDied?.Invoke(this);
+        if (!IsAlive)
+        {
+            ClearEffects();
+            OnDied?.Invoke(this);
+            
+            if (CombatManager.Instance.SelectedCombatant == this)
+            {
+                CombatManager.Instance.SelectedCombatant = null;
+            }
+        }
     }
 
     public virtual void Heal(float amount)

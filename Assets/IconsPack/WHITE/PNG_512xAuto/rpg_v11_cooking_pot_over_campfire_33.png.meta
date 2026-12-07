@@ -1,0 +1,847 @@
+fileFormatVersion: 2
+guid: a023d7997dd36284f8b7032ed3426e74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9179595231085559179
+    second: rpg_v11_cooking_pot_over_campfire_33_0
+  - first:
+      213: 8546235985752503441
+    second: rpg_v11_cooking_pot_over_campfire_33_1
+  - first:
+      213: -8699242438372794099
+    second: rpg_v11_cooking_pot_over_campfire_33_2
+  - first:
+      213: 1560855081867657678
+    second: rpg_v11_cooking_pot_over_campfire_33_3
+  - first:
+      213: 8096145532906013508
+    second: rpg_v11_cooking_pot_over_campfire_33_4
+  - first:
+      213: -1077017117849761834
+    second: rpg_v11_cooking_pot_over_campfire_33_5
+  - first:
+      213: -4520817398119839201
+    second: rpg_v11_cooking_pot_over_campfire_33_6
+  - first:
+      213: -1146675042784106090
+    second: rpg_v11_cooking_pot_over_campfire_33_7
+  - first:
+      213: -9029619573543907443
+    second: rpg_v11_cooking_pot_over_campfire_33_8
+  - first:
+      213: 8477899594072195446
+    second: rpg_v11_cooking_pot_over_campfire_33_9
+  - first:
+      213: -962932705365434327
+    second: rpg_v11_cooking_pot_over_campfire_33_10
+  - first:
+      213: 7269673885363057788
+    second: rpg_v11_cooking_pot_over_campfire_33_11
+  - first:
+      213: 704124120212280288
+    second: rpg_v11_cooking_pot_over_campfire_33_12
+  - first:
+      213: 4731000036172388073
+    second: rpg_v11_cooking_pot_over_campfire_33_13
+  - first:
+      213: 648540579244199684
+    second: rpg_v11_cooking_pot_over_campfire_33_14
+  - first:
+      213: 2988266533954283818
+    second: rpg_v11_cooking_pot_over_campfire_33_15
+  - first:
+      213: 4019112180448869469
+    second: rpg_v11_cooking_pot_over_campfire_33_16
+  - first:
+      213: 851514910922533760
+    second: rpg_v11_cooking_pot_over_campfire_33_17
+  - first:
+      213: -4339983131989609243
+    second: rpg_v11_cooking_pot_over_campfire_33_18
+  - first:
+      213: 7091466165761634312
+    second: rpg_v11_cooking_pot_over_campfire_33_19
+  - first:
+      213: -5514804501528013304
+    second: rpg_v11_cooking_pot_over_campfire_33_20
+  - first:
+      213: 2228091397801480849
+    second: rpg_v11_cooking_pot_over_campfire_33_21
+  - first:
+      213: -3737081895022543162
+    second: rpg_v11_cooking_pot_over_campfire_33_22
+  - first:
+      213: -1064505956133815040
+    second: rpg_v11_cooking_pot_over_campfire_33_23
+  - first:
+      213: 2836567476145470678
+    second: rpg_v11_cooking_pot_over_campfire_33_24
+  - first:
+      213: 7478594686455098009
+    second: rpg_v11_cooking_pot_over_campfire_33_25
+  - first:
+      213: -8410440561027754151
+    second: rpg_v11_cooking_pot_over_campfire_33_26
+  - first:
+      213: -2772006090171644963
+    second: rpg_v11_cooking_pot_over_campfire_33_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 473
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d79b22a39746f70800000000000000
+      internalID: 9179595231085559179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_1
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 488
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194307169545a9670800000000000000
+      internalID: 8546235985752503441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_2
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 30
+        width: 83
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0169c5c715164780800000000000000
+      internalID: -8699242438372794099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_3
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 445
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1c59c5d6549a510800000000000000
+      internalID: 1560855081867657678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_4
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 328
+        width: 177
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4438aba87794b5070800000000000000
+      internalID: 8096145532906013508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_5
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 448
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7cc8933aaad01f0800000000000000
+      internalID: -1077017117849761834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_6
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 30
+        width: 68
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a49aa5784d241c0800000000000000
+      internalID: -4520817398119839201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_7
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 422
+        width: 32
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6992c0abf113610f0800000000000000
+      internalID: -1146675042784106090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 422
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f400eb6d850b280800000000000000
+      internalID: -9029619573543907443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_9
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 418
+        width: 247
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6710a1253cc87a570800000000000000
+      internalID: 8477899594072195446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_10
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 418
+        width: 107
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920661a6ec9f2a2f0800000000000000
+      internalID: -962932705365434327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_11
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 294
+        width: 22
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74bff1e1e113e460800000000000000
+      internalID: 7269673885363057788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_12
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 128
+        width: 256
+        height: 223
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e3990f182d85c900800000000000000
+      internalID: 704124120212280288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 328
+        width: 46
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e65a6c8773e7a140800000000000000
+      internalID: 4731000036172388073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_14
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 294
+        width: 22
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40fc6408834100900800000000000000
+      internalID: 648540579244199684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_15
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 182
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2968828494787920800000000000000
+      internalID: 2988266533954283818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_16
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 157
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5cb914eb31c6c730800000000000000
+      internalID: 4019112180448869469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_17
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 74
+        width: 122
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b6c7acc4031db00800000000000000
+      internalID: 851514910922533760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_18
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 131
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4729ee55845c3c0800000000000000
+      internalID: -4339983131989609243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_19
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 124
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8007ce2d7e2f96260800000000000000
+      internalID: 7091466165761634312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_20
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 77
+        width: 44
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80692b8468a7773b0800000000000000
+      internalID: -5514804501528013304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_21
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 19
+        width: 82
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1929f054255cbee10800000000000000
+      internalID: 2228091397801480849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_22
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 33
+        width: 57
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce33aef0d7332cc0800000000000000
+      internalID: -3737081895022543162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_23
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 27
+        width: 76
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d3b5f097d1a31f0800000000000000
+      internalID: -1064505956133815040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_24
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 73
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcb31d37138d5720800000000000000
+      internalID: 2836567476145470678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_25
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 11
+        width: 44
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99aa7497e3e49c760800000000000000
+      internalID: 7478594686455098009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_26
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 0
+        width: 67
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9575763cedc184b80800000000000000
+      internalID: -8410440561027754151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v11_cooking_pot_over_campfire_33_27
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 19
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd38910d52bd789d0800000000000000
+      internalID: -2772006090171644963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v11_cooking_pot_over_campfire_33_0: 9179595231085559179
+      rpg_v11_cooking_pot_over_campfire_33_1: 8546235985752503441
+      rpg_v11_cooking_pot_over_campfire_33_10: -962932705365434327
+      rpg_v11_cooking_pot_over_campfire_33_11: 7269673885363057788
+      rpg_v11_cooking_pot_over_campfire_33_12: 704124120212280288
+      rpg_v11_cooking_pot_over_campfire_33_13: 4731000036172388073
+      rpg_v11_cooking_pot_over_campfire_33_14: 648540579244199684
+      rpg_v11_cooking_pot_over_campfire_33_15: 2988266533954283818
+      rpg_v11_cooking_pot_over_campfire_33_16: 4019112180448869469
+      rpg_v11_cooking_pot_over_campfire_33_17: 851514910922533760
+      rpg_v11_cooking_pot_over_campfire_33_18: -4339983131989609243
+      rpg_v11_cooking_pot_over_campfire_33_19: 7091466165761634312
+      rpg_v11_cooking_pot_over_campfire_33_2: -8699242438372794099
+      rpg_v11_cooking_pot_over_campfire_33_20: -5514804501528013304
+      rpg_v11_cooking_pot_over_campfire_33_21: 2228091397801480849
+      rpg_v11_cooking_pot_over_campfire_33_22: -3737081895022543162
+      rpg_v11_cooking_pot_over_campfire_33_23: -1064505956133815040
+      rpg_v11_cooking_pot_over_campfire_33_24: 2836567476145470678
+      rpg_v11_cooking_pot_over_campfire_33_25: 7478594686455098009
+      rpg_v11_cooking_pot_over_campfire_33_26: -8410440561027754151
+      rpg_v11_cooking_pot_over_campfire_33_27: -2772006090171644963
+      rpg_v11_cooking_pot_over_campfire_33_3: 1560855081867657678
+      rpg_v11_cooking_pot_over_campfire_33_4: 8096145532906013508
+      rpg_v11_cooking_pot_over_campfire_33_5: -1077017117849761834
+      rpg_v11_cooking_pot_over_campfire_33_6: -4520817398119839201
+      rpg_v11_cooking_pot_over_campfire_33_7: -1146675042784106090
+      rpg_v11_cooking_pot_over_campfire_33_8: -9029619573543907443
+      rpg_v11_cooking_pot_over_campfire_33_9: 8477899594072195446
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

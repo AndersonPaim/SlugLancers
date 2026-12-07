@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 8a407471422cd034abde4ae1cd202bc3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1030005273132834445
+    second: rpg_v20_iron_chandelier_193_0
+  - first:
+      213: -3360021396512409673
+    second: rpg_v20_iron_chandelier_193_1
+  - first:
+      213: -4420386703733585099
+    second: rpg_v20_iron_chandelier_193_2
+  - first:
+      213: -8881956168975656339
+    second: rpg_v20_iron_chandelier_193_3
+  - first:
+      213: 7433173583244612712
+    second: rpg_v20_iron_chandelier_193_4
+  - first:
+      213: 1367130811768799116
+    second: rpg_v20_iron_chandelier_193_5
+  - first:
+      213: -7235040017627743146
+    second: rpg_v20_iron_chandelier_193_6
+  - first:
+      213: -2432528172901423238
+    second: rpg_v20_iron_chandelier_193_7
+  - first:
+      213: 6678836172634825054
+    second: rpg_v20_iron_chandelier_193_8
+  - first:
+      213: -4049574342148747342
+    second: rpg_v20_iron_chandelier_193_9
+  - first:
+      213: 7804125686526326995
+    second: rpg_v20_iron_chandelier_193_10
+  - first:
+      213: 328426377585388383
+    second: rpg_v20_iron_chandelier_193_11
+  - first:
+      213: -6420400321348692889
+    second: rpg_v20_iron_chandelier_193_12
+  - first:
+      213: 7482590392386441262
+    second: rpg_v20_iron_chandelier_193_13
+  - first:
+      213: 8979665516794695181
+    second: rpg_v20_iron_chandelier_193_14
+  - first:
+      213: 837105579582107991
+    second: rpg_v20_iron_chandelier_193_15
+  - first:
+      213: -8535194509020639679
+    second: rpg_v20_iron_chandelier_193_16
+  - first:
+      213: 6954712239773804787
+    second: rpg_v20_iron_chandelier_193_17
+  - first:
+      213: 3571431340600472428
+    second: rpg_v20_iron_chandelier_193_18
+  - first:
+      213: 4177879577341542434
+    second: rpg_v20_iron_chandelier_193_19
+  - first:
+      213: -4272625992538807492
+    second: rpg_v20_iron_chandelier_193_20
+  - first:
+      213: -2590403384740152665
+    second: rpg_v20_iron_chandelier_193_21
+  - first:
+      213: -7037211380492729688
+    second: rpg_v20_iron_chandelier_193_22
+  - first:
+      213: 1156489303358859239
+    second: rpg_v20_iron_chandelier_193_23
+  - first:
+      213: 973086579399334653
+    second: rpg_v20_iron_chandelier_193_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_0
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 217
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 371632a49afa4b1f0800000000000000
+      internalID: -1030005273132834445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_1
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 261
+        width: 27
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b77a2f875ece51d0800000000000000
+      internalID: -3360021396512409673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 253
+        width: 170
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b891296b1a7a2c0800000000000000
+      internalID: -4420386703733585099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_3
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 217
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6add954ce3fcb480800000000000000
+      internalID: -8881956168975656339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_4
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 261
+        width: 29
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864dc17cdffe72760800000000000000
+      internalID: 7433173583244612712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_5
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 212
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f78fcda3609f210800000000000000
+      internalID: 1367130811768799116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_6
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 221
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65cff85df69f79b90800000000000000
+      internalID: -7235040017627743146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_7
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 224
+        width: 164
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77a41cc38ced3ed0800000000000000
+      internalID: -2432528172901423238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_8
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 157
+        width: 152
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51adeeec1effac50800000000000000
+      internalID: 6678836172634825054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_9
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 221
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf00b467950dc7c0800000000000000
+      internalID: -4049574342148747342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_10
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 212
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d837efb6f2dd4c60800000000000000
+      internalID: 7804125686526326995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_11
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 161
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b68d2ec0ece8400800000000000000
+      internalID: 328426377585388383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_12
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 144
+        width: 45
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764153aace726e6a0800000000000000
+      internalID: -6420400321348692889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_13
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 99
+        width: 56
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20d1f1415087d760800000000000000
+      internalID: 7482590392386441262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_14
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 173
+        width: 29
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e4f52163e2e9c70800000000000000
+      internalID: 8979665516794695181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_15
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 99
+        width: 55
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7513d76e61ffd9b00800000000000000
+      internalID: 837105579582107991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_16
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 172
+        width: 29
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ec5f0c0d5ec8980800000000000000
+      internalID: -8535194509020639679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_17
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 144
+        width: 45
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f867c63fe9148060800000000000000
+      internalID: 6954712239773804787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_18
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 161
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63303cc1e5409130800000000000000
+      internalID: 3571431340600472428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_19
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 91
+        width: 54
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2204dc9175fcaf930800000000000000
+      internalID: 4177879577341542434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_20
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 103
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33af901c4594b4c0800000000000000
+      internalID: -4272625992538807492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_21
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 61
+        width: 290
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aaf79b98d90d0cd0800000000000000
+      internalID: -2590403384740152665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_22
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 115
+        width: 163
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a20560c88dc65e90800000000000000
+      internalID: -7037211380492729688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_23
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 102
+        width: 53
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e76e31e4ecac0010800000000000000
+      internalID: 1156489303358859239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rpg_v20_iron_chandelier_193_24
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 91
+        width: 54
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa1ccc9619118d00800000000000000
+      internalID: 973086579399334653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rpg_v20_iron_chandelier_193_0: -1030005273132834445
+      rpg_v20_iron_chandelier_193_1: -3360021396512409673
+      rpg_v20_iron_chandelier_193_10: 7804125686526326995
+      rpg_v20_iron_chandelier_193_11: 328426377585388383
+      rpg_v20_iron_chandelier_193_12: -6420400321348692889
+      rpg_v20_iron_chandelier_193_13: 7482590392386441262
+      rpg_v20_iron_chandelier_193_14: 8979665516794695181
+      rpg_v20_iron_chandelier_193_15: 837105579582107991
+      rpg_v20_iron_chandelier_193_16: -8535194509020639679
+      rpg_v20_iron_chandelier_193_17: 6954712239773804787
+      rpg_v20_iron_chandelier_193_18: 3571431340600472428
+      rpg_v20_iron_chandelier_193_19: 4177879577341542434
+      rpg_v20_iron_chandelier_193_2: -4420386703733585099
+      rpg_v20_iron_chandelier_193_20: -4272625992538807492
+      rpg_v20_iron_chandelier_193_21: -2590403384740152665
+      rpg_v20_iron_chandelier_193_22: -7037211380492729688
+      rpg_v20_iron_chandelier_193_23: 1156489303358859239
+      rpg_v20_iron_chandelier_193_24: 973086579399334653
+      rpg_v20_iron_chandelier_193_3: -8881956168975656339
+      rpg_v20_iron_chandelier_193_4: 7433173583244612712
+      rpg_v20_iron_chandelier_193_5: 1367130811768799116
+      rpg_v20_iron_chandelier_193_6: -7235040017627743146
+      rpg_v20_iron_chandelier_193_7: -2432528172901423238
+      rpg_v20_iron_chandelier_193_8: 6678836172634825054
+      rpg_v20_iron_chandelier_193_9: -4049574342148747342
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
