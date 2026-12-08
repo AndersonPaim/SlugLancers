@@ -14,12 +14,11 @@ public class HeroCombatant : Combatant, IDisposable
     public Combatant SelectedTarget { get; set; }
     public IReadOnlyList<ActionSlot> Slots => _slots;
 
-    [SerializeField] private Image _hpBar;
-
     private List<ActionSlot> _slots = new();
     private int _inputValue;
     private float _previousHp;
     private Tween _hpFlashTween;
+    private Tween _damageTween;
 
     public void Initialize(HeroProperties hero, int input)
     {
@@ -27,7 +26,7 @@ public class HeroCombatant : Combatant, IDisposable
         _inputValue = input;
 
         int i = 0;
-        
+
         foreach (ActionProperties action in hero.actions)
         {
             ActionSlot slot = Instantiate(_actionPrefab, _actionsPosition);
@@ -55,7 +54,7 @@ public class HeroCombatant : Combatant, IDisposable
         {
             speed = effect.Value;
         }
-        
+
         foreach (ActionSlot slot in _slots) slot.Tick(speed);
     }
 
@@ -103,16 +102,30 @@ public class HeroCombatant : Combatant, IDisposable
 
     private void UpdateUI()
     {
-        _hpText.text = CurrentHp.ToString();
-        _hpBar.fillAmount = CurrentHp / MaxHp;
-        
+        float target = MaxHp > 0 ? CurrentHp / (float)MaxHp : 0f;
+        HpBar.fillAmount = target;
+
+        if (HpGhostBar != null)
+        {
+            if (CurrentHp < _previousHp)
+            {
+                _damageTween?.Kill();
+                _damageTween = HpGhostBar.DOFillAmount(target, 0.3f).SetDelay(0.1f);
+            }
+            else if (CurrentHp > _previousHp)
+            {
+                _damageTween?.Kill();
+                HpGhostBar.fillAmount = target;
+            }
+        }
+
         if (CurrentHp != _previousHp)
         {
             _hpFlashTween?.Kill();
             _hpText.color = CurrentHp > _previousHp ? Color.green : Color.red;
             _hpFlashTween = _hpText.DOColor(Color.white, 0.3f);
         }
-        
+
         _hpText.text = CurrentHp.ToString();
         _previousHp = CurrentHp;
     }

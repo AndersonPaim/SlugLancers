@@ -22,6 +22,8 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     [SerializeField] private GameObject _aliveUI;
     [SerializeField] private GameObject _deadUI;
     [SerializeField] protected TextMeshProUGUI _hpText;
+    [SerializeField] private Image _hpBar;
+    [SerializeField] private Image _hpGhostBar;
 
     protected CombatantProperties Properties;
     protected readonly List<Effect> Effects = new();
@@ -30,6 +32,8 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     public int MaxHp => Properties.hp;
     public bool IsAlive => CurrentHp > 0f;
     public TextMeshProUGUI HPText => _hpText;
+    public Image HpBar => _hpBar;
+    public Image HpGhostBar => _hpGhostBar;
 
     public event Action<Combatant, float> OnHpChanged;
     public event Action<Combatant> OnDied;
