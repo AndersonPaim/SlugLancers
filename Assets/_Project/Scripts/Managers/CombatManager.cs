@@ -280,7 +280,7 @@ public class CombatManager : MonoBehaviour
         go.transform.SetParent(root.transform, false);
         RectTransform rect = (RectTransform)go.transform;
         rect.sizeDelta = new Vector2(200f, 60f);
-        rect.position = target.transform.position + Vector3.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
+        rect.position = target.HPText.transform.position + Vector3.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
         TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
         text.text = label;
         text.fontSize = _floatingFontSize;

@@ -9,7 +9,6 @@ public enum EnemyCycleState { Idle, Windup, Action }
 public class EnemyCombatant : Combatant
 {
     [SerializeField] private TextMeshProUGUI _statusText;
-    [SerializeField] private TextMeshProUGUI _hpText;
     [SerializeField] private Image _backgroundImage;
 
     private int _tickOffset;

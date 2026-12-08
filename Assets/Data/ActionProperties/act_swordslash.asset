@@ -20,3 +20,4 @@ MonoBehaviour:
   cooldown: 4
   critChance: 5
   displayName: Slash
+  icon: {fileID: -6184863405056541384, guid: 0de417796e8ad2b4b91590b975bc5fee, type: 3}

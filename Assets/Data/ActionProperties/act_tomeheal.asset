@@ -19,3 +19,4 @@ MonoBehaviour:
   cooldown: 0
   critChance: 9
   displayName: Curative Psalm
+  icon: {fileID: -2206362209699168913, guid: 199573aea0aff8f43925ed2cc3116ed5, type: 3}

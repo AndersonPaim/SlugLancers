@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -18,6 +19,9 @@ public class Effect
 public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private Image _selectedBG;
+    [SerializeField] private GameObject _aliveUI;
+    [SerializeField] private GameObject _deadUI;
+    [SerializeField] protected TextMeshProUGUI _hpText;
 
     protected CombatantProperties Properties;
     protected readonly List<Effect> Effects = new();
@@ -25,6 +29,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     public int CurrentHp { get; private set; }
     public int MaxHp => Properties.hp;
     public bool IsAlive => CurrentHp > 0f;
+    public TextMeshProUGUI HPText => _hpText;
 
     public event Action<Combatant, float> OnHpChanged;
     public event Action<Combatant> OnDied;
@@ -147,6 +152,9 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         {
             ClearEffects();
             OnDied?.Invoke(this);
+
+            if (_aliveUI) _aliveUI.SetActive(false);
+            if (_deadUI) _deadUI.SetActive(true);
             
             if (CombatManager.Instance.SelectedCombatant == this)
             {

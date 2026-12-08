@@ -21,4 +21,5 @@ public class ActionProperties : ScriptableObject
     public int cooldown;
     public float critChance;
     public string displayName;
+    public Sprite icon;
 }

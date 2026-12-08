@@ -14,7 +14,6 @@ public class HeroCombatant : Combatant, IDisposable
     public Combatant SelectedTarget { get; set; }
     public IReadOnlyList<ActionSlot> Slots => _slots;
 
-    [SerializeField] private TextMeshProUGUI _hpText;
     [SerializeField] private Image _hpBar;
 
     private List<ActionSlot> _slots = new();
@@ -27,11 +26,14 @@ public class HeroCombatant : Combatant, IDisposable
         base.Initialize(hero, input);
         _inputValue = input;
 
+        int i = 0;
+        
         foreach (ActionProperties action in hero.actions)
         {
             ActionSlot slot = Instantiate(_actionPrefab, _actionsPosition);
-            slot.Initialize(action);
+            slot.Initialize(action, input + i);
             _slots.Add(slot);
+            i++;
         }
 
         InputManager.Instance.OnButtonPressed += HandleButtonPressed;
@@ -82,7 +84,7 @@ public class HeroCombatant : Combatant, IDisposable
         if (CombatManager.Instance.TryExecuteAction(slot.Action, this, targets))
         {
             Debug.Log($"START COOLDOWN: " + slot.Action.cooldown);
-            transform.DOPunchScale(Vector3.one * 0.2f, 0.2f);
+            slot.transform.DOPunchScale(Vector3.one * 0.7f, 0.2f);
             slot.StartCooldown();
         }
     }

@@ -7,10 +7,20 @@ public class InputManager : MonoBehaviour
     public static InputManager Instance { get; private set; }
     
     [SerializeField] private InputActionReference[] _inputs;
+    
+    public InputActionReference[] Inputs => _inputs;
 
     public event Action<int> OnButtonPressed;
 
     private Action<InputAction.CallbackContext>[] _handlers;
+    
+    public string GetKeyLabel(int index)
+    {
+        if (index < 0 || index >= _inputs.Length || _inputs[index] == null) return "";
+
+        return _inputs[index].action.GetBindingDisplayString(
+            InputBinding.DisplayStringOptions.DontIncludeInteractions);
+    }
     
     private void Awake()
     {
