@@ -6,19 +6,30 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager Instance { get; private set; }
     
-    [SerializeField] private InputActionReference[] _inputs;
+    [SerializeField] private InputActionReference[] _actionsActionsInputs;
+    [SerializeField] private InputActionReference[] _consumablesInputs;
     
-    public InputActionReference[] Inputs => _inputs;
+    public event Action<int> OnActionButtonPressed;
+    public event Action<int> OnResourceButtonPressed;
 
-    public event Action<int> OnButtonPressed;
-
-    private Action<InputAction.CallbackContext>[] _handlers;
+    private Action<InputAction.CallbackContext>[] _actionHandlers;
+    private Action<InputAction.CallbackContext>[] _resourceHandlers;
     
     public string GetKeyLabel(int index)
     {
-        if (index < 0 || index >= _inputs.Length || _inputs[index] == null) return "";
+        return GetLabel(_actionsActionsInputs, index);
+    }
+    
+    public string GetResourceKeyLabel(int index)
+    {
+        return GetLabel(_consumablesInputs, index);
+    }
 
-        return _inputs[index].action.GetBindingDisplayString(
+    private static string GetLabel(InputActionReference[] inputs, int index)
+    {
+        if (inputs == null || index < 0 || index >= inputs.Length || inputs[index] == null) return "";
+
+        return inputs[index].action.GetBindingDisplayString(
             InputBinding.DisplayStringOptions.DontIncludeInteractions);
     }
     
@@ -35,34 +46,59 @@ public class InputManager : MonoBehaviour
 
     private void OnEnable()
     {
-        _handlers = new Action<InputAction.CallbackContext>[_inputs.Length];
-
-        for (int i = 0; i < _inputs.Length; i++)
-        {
-            if (_inputs[i] == null) continue;
-
-            int index = i;
-            _handlers[i] = _ => OnButtonPressed?.Invoke(index);
-
-            InputAction action = _inputs[i].action;
-            action.performed += _handlers[i];
-            action.Enable();
-        }
+        _actionHandlers = Subscribe(_actionsActionsInputs, index => OnActionButtonPressed?.Invoke(index));
+        _resourceHandlers = Subscribe(_consumablesInputs, index => OnResourceButtonPressed?.Invoke(index));
     }
 
     private void OnDisable()
     {
-        if (_handlers == null) return;
+        Unsubscribe(_actionsActionsInputs, _actionHandlers);
+        Unsubscribe(_consumablesInputs, _resourceHandlers);
 
-        for (int i = 0; i < _inputs.Length; i++)
+        _actionHandlers = null;
+        _resourceHandlers = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
         {
-            if (_inputs[i] == null || _handlers[i] == null) continue;
+            Instance = null;
+        }
+    }
 
-            InputAction action = _inputs[i].action;
-            action.performed -= _handlers[i];
-            action.Disable();
+    private static Action<InputAction.CallbackContext>[] Subscribe(InputActionReference[] inputs, Action<int> callback)
+    {
+        if (inputs == null) return null;
+
+        Action<InputAction.CallbackContext>[] handlers = new Action<InputAction.CallbackContext>[inputs.Length];
+
+        for (int i = 0; i < inputs.Length; i++)
+        {
+            if (inputs[i] == null) continue;
+
+            int index = i;
+            handlers[i] = _ => callback(index);
+
+            InputAction action = inputs[i].action;
+            action.performed += handlers[i];
+            action.Enable();
         }
 
-        _handlers = null;
+        return handlers;
+    }
+
+    private static void Unsubscribe(InputActionReference[] inputs, Action<InputAction.CallbackContext>[] handlers)
+    {
+        if (inputs == null || handlers == null) return;
+
+        for (int i = 0; i < inputs.Length; i++)
+        {
+            if (inputs[i] == null || handlers[i] == null) continue;
+
+            InputAction action = inputs[i].action;
+            action.performed -= handlers[i];
+            action.Disable();
+        }
     }
 }

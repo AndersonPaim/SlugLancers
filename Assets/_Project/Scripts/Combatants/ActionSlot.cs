@@ -12,14 +12,10 @@ public class ActionSlot : MonoBehaviour
     public float RemainingTicks { get; private set; }
     public bool IsReady => RemainingTicks <= 0;
 
-    public void Initialize(ActionProperties action, int index)
+    public void Initialize(ActionProperties action, string key)
     {
         Action = action;
-
-        if (InputManager.Instance)
-        {
-            _inputText.text = InputManager.Instance.GetKeyLabel(index);
-        }
+        _inputText.text = key;
 
         if (action.icon != null)
         {
@@ -35,7 +31,7 @@ public class ActionSlot : MonoBehaviour
         {
             RemainingTicks -= speed;
         }
-        Debug.Log("UPDATE TICK: " + RemainingTicks);
+
         _cooldownProgress.fillAmount = Action.cooldown > 0 ? RemainingTicks / Action.cooldown : 0f;
     }
 }

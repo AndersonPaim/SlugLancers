@@ -22,7 +22,7 @@ public class Deflective : CombatTag
 
             if (enemyCombatant != null)
             {
-                if (enemyCombatant.State == EnemyCycleState.Windup)
+                if (enemyCombatant.State == EnemyCycleState.Action)
                 {
                     if (enemyCombatant.TicksLeft <= _perfectParryWindow)
                     {

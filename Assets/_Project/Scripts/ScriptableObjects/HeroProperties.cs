@@ -5,4 +5,5 @@ using UnityEngine;
 public class HeroProperties : CombatantProperties
 {
     public List<ActionProperties> actions = new();
+    public ActionProperties resourceAction;
 }

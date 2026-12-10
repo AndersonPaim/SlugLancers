@@ -43,6 +43,11 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public bool HasParried = false;
 
+    public virtual void Parry()
+    {
+        CombatManager.Instance.SpawnFloatingText(this, "PARRY", Color.blueViolet);
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         if(!IsAlive) return;
@@ -68,7 +73,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         CombatManager.Instance.OnTick += TickEffects;
     }
 
-    private void OnDestroy()
+    protected virtual void OnDestroy()
     {
         if (CombatManager.Instance == null) return;
 
@@ -144,6 +149,11 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public virtual void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
+        if (GetComponent<EnemyCombatant>() != null)
+        {
+            Debug.Log("ENEMY TAKE DAMAGE: " + amount);
+        }
+    
         if (!IsAlive) return;
 
         float modifier = Properties.GetDamageModifier(damageTypes);

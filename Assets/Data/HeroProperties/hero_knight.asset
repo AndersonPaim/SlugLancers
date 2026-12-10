@@ -29,3 +29,4 @@ MonoBehaviour:
   actions:
   - {fileID: 11400000, guid: 9f7daadeaeefd33449cd27f25004d3f7, type: 2}
   - {fileID: 11400000, guid: 844c625f1143d3040b55ced52af24ff3, type: 2}
+  resourceAction: {fileID: 11400000, guid: 9f7daadeaeefd33449cd27f25004d3f7, type: 2}

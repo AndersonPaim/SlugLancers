@@ -88,14 +88,16 @@ public class CombatManager : MonoBehaviour
         if (_inCombat) return;
 
         int buttonOffset = 0;
+        int heroIndex = 0;
 
         foreach (HeroProperties hero in _heroes)
         {
             HeroCombatant combatant = Instantiate(_heroPrefab, _heroesPosition);
-            combatant.Initialize(hero, buttonOffset);
+            combatant.Initialize(hero, buttonOffset, heroIndex);
             _heroesCombatants.Add(combatant);
 
             buttonOffset += hero.actions.Count;
+            heroIndex++;
         }
 
         foreach (EnemyProperties enemy in _enemies)
@@ -195,14 +197,6 @@ public class CombatManager : MonoBehaviour
     {
         if (!_inCombat) return false;
         
-        if (source.HasParried)
-        {
-            Debug.Log("PARRY");
-            source.HasParried = false;
-            SpawnFloatingText(source, "PARRY", Color.blueViolet);
-            return true;
-        }
-        
         if (action.damage > 0 && SelectedCombatant != null && source.GetComponent<HeroCombatant>())
         {
             if (action.damageTypes.Contains(DamageTypes.Healing) && SelectedCombatant.GetComponent<EnemyCombatant>())
@@ -270,7 +264,7 @@ public class CombatManager : MonoBehaviour
         SpawnFloatingText(target, label, color);
     }
 
-    private void SpawnFloatingText(Combatant target, string label, Color color)
+    public void SpawnFloatingText(Combatant target, string label, Color color)
     {
         Canvas canvas = target.GetComponentInParent<Canvas>();
         if (canvas == null) return;

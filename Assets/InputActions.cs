@@ -181,6 +181,36 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Resource1"",
+                    ""type"": ""Button"",
+                    ""id"": ""3ec3d365-008b-4f5b-9f84-91f364f42268"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Resource2"",
+                    ""type"": ""Button"",
+                    ""id"": ""34aa5b2b-a898-4180-9b03-d9ae5ecc2605"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Resource3"",
+                    ""type"": ""Button"",
+                    ""id"": ""d9047f19-1bfa-45d2-a552-bc45a1de7b64"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -282,6 +312,39 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Action9"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""db5dab79-4a23-411d-9a4a-7afaac84d47f"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Resource1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fceafb4d-a5c2-4d94-b022-fc23dd744fae"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Resource2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9a4fe091-3ade-4958-99a6-808d7a83c493"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Resource3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -299,6 +362,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         m_Player_Action7 = m_Player.FindAction("Action7", throwIfNotFound: true);
         m_Player_Action8 = m_Player.FindAction("Action8", throwIfNotFound: true);
         m_Player_Action9 = m_Player.FindAction("Action9", throwIfNotFound: true);
+        m_Player_Resource1 = m_Player.FindAction("Resource1", throwIfNotFound: true);
+        m_Player_Resource2 = m_Player.FindAction("Resource2", throwIfNotFound: true);
+        m_Player_Resource3 = m_Player.FindAction("Resource3", throwIfNotFound: true);
     }
 
     ~@InputActions()
@@ -388,6 +454,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Action7;
     private readonly InputAction m_Player_Action8;
     private readonly InputAction m_Player_Action9;
+    private readonly InputAction m_Player_Resource1;
+    private readonly InputAction m_Player_Resource2;
+    private readonly InputAction m_Player_Resource3;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -435,6 +504,18 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Action9".
         /// </summary>
         public InputAction @Action9 => m_Wrapper.m_Player_Action9;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Resource1".
+        /// </summary>
+        public InputAction @Resource1 => m_Wrapper.m_Player_Resource1;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Resource2".
+        /// </summary>
+        public InputAction @Resource2 => m_Wrapper.m_Player_Resource2;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Resource3".
+        /// </summary>
+        public InputAction @Resource3 => m_Wrapper.m_Player_Resource3;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -488,6 +569,15 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @Action9.started += instance.OnAction9;
             @Action9.performed += instance.OnAction9;
             @Action9.canceled += instance.OnAction9;
+            @Resource1.started += instance.OnResource1;
+            @Resource1.performed += instance.OnResource1;
+            @Resource1.canceled += instance.OnResource1;
+            @Resource2.started += instance.OnResource2;
+            @Resource2.performed += instance.OnResource2;
+            @Resource2.canceled += instance.OnResource2;
+            @Resource3.started += instance.OnResource3;
+            @Resource3.performed += instance.OnResource3;
+            @Resource3.canceled += instance.OnResource3;
         }
 
         /// <summary>
@@ -526,6 +616,15 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @Action9.started -= instance.OnAction9;
             @Action9.performed -= instance.OnAction9;
             @Action9.canceled -= instance.OnAction9;
+            @Resource1.started -= instance.OnResource1;
+            @Resource1.performed -= instance.OnResource1;
+            @Resource1.canceled -= instance.OnResource1;
+            @Resource2.started -= instance.OnResource2;
+            @Resource2.performed -= instance.OnResource2;
+            @Resource2.canceled -= instance.OnResource2;
+            @Resource3.started -= instance.OnResource3;
+            @Resource3.performed -= instance.OnResource3;
+            @Resource3.canceled -= instance.OnResource3;
         }
 
         /// <summary>
@@ -629,5 +728,26 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAction9(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Resource1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnResource1(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Resource2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnResource2(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Resource3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnResource3(InputAction.CallbackContext context);
     }
 }

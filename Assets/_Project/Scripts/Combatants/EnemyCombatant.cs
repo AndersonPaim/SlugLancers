@@ -43,6 +43,11 @@ public class EnemyCombatant : Combatant
         UpdateUI();
     }
 
+    public override void Parry()
+    {
+        Advance();
+    }
+
     private void AddCycle(ActionCyclesProperties cycle)
     {
         if (cycle != null) _cycles.Add(cycle);
@@ -74,10 +79,10 @@ public class EnemyCombatant : Combatant
 
             case EnemyCycleState.Windup:
                 SetState(EnemyCycleState.Action, GetActionTicks(cycle));
-                PerformAction(cycle);
                 break;
 
             case EnemyCycleState.Action:
+                PerformAction(cycle);
                 _cycleIndex = (_cycleIndex + 1) % _cycles.Count; //restart cycle
                 SetState(EnemyCycleState.Idle, _cycles[_cycleIndex].idleTicks + _tickOffset);
                 break;
