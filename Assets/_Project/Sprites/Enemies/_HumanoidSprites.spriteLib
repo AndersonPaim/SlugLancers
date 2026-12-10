@@ -93,6 +93,39 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: 3307168394323469039, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
+  - m_Name: LEye
+    m_Hash: 99754202
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Inquisitor
+      m_Hash: 320842584
+      m_Sprite: {fileID: 8751344673093295263, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8751344673093295263, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: REye
+    m_Hash: 892600438
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Inquisitor
+      m_Hash: 320842584
+      m_Sprite: {fileID: 3049416402675699441, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 3049416402675699441, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: Mouth
+    m_Hash: 520385427
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Inquisitor
+      m_Hash: 320842584
+      m_Sprite: {fileID: 8364621208529894056, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8364621208529894056, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639323499704747547
+  m_ModificationHash: 639324038913261050
   m_Version: 1
