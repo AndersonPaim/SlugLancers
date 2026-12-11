@@ -226,11 +226,17 @@ public class CombatManager : MonoBehaviour
 
     private void Execute(ActionProperties action, Combatant source, List<Combatant> targets)
     {
+        //@Anderson Pensar onde exatamente pegar a posição do mouse nessa cena
         bool isHeal = action.damageTypes.Contains(DamageTypes.Healing);
-
         foreach (Combatant target in targets)
         {
-            if (!target.IsAlive) continue;
+            if (!target.IsAlive)
+            {
+                //Verificar se o ataque não é multihit
+                //Adicionar VFX de ataque aqui
+                continue;
+            } 
+
 
             if (!isHeal && target.OnIncomingHit()) continue; // aparado: sem dano nem texto
 

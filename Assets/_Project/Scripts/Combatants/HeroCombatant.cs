@@ -126,6 +126,7 @@ public class HeroCombatant : Combatant, IDisposable
 
     public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
+        //Chamar o efeito de take damage aqui
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }

@@ -94,6 +94,8 @@ public class EnemyCombatant : Combatant
         if (state == EnemyCycleState.Action)
         {
             _backgroundImage.color = Color.red;
+            //start animation pro state aqui
+            //Chamar SFX do ataque aqui
         }
         else if (state == EnemyCycleState.Idle)
         {
@@ -175,6 +177,7 @@ public class EnemyCombatant : Combatant
 
     public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
+        //feedbacks de damage aqui
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }
