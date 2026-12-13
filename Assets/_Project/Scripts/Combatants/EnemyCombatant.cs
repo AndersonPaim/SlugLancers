@@ -17,6 +17,7 @@ public class EnemyCombatant : Combatant
     public EnemyCycleState State { get; private set; }
     public int TicksLeft => _ticksLeft;
     public int TickOffset => _tickOffset;
+    public RectTransform HitArea => _backgroundImage.rectTransform;
     public ActionCyclesProperties CurrentCycle => _cycles.Count > 0 ? _cycles[_cycleIndex] : null;
 
     private readonly List<ActionCyclesProperties> _cycles = new();

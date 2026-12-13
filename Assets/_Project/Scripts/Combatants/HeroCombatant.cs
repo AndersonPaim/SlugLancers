@@ -16,49 +16,79 @@ public class HeroCombatant : Combatant, IDisposable
     public IReadOnlyList<ActionSlot> Slots => _slots;
 
     private List<ActionSlot> _slots = new();
+    private ActionSlot _normalSlot;
+    private ActionSlot _specialSlot;
     private ActionSlot _resourceAction;
-    private int _inputValue;     // primeiro índice de input das ações deste hero
-    private int _resourceIndex;  // índice do input de resource deste hero (um por hero)
+    private SkillInput _specialInput;
+    private int _heroIndex;      // índice do input da ação normal e do resource deste hero
     private float _previousHp;
     private Tween _hpFlashTween;
     private Tween _damageTween;
 
-    public void Initialize(HeroProperties hero, int input, int resourceIndex)
+    public void Initialize(HeroProperties hero, int heroIndex)
     {
-        base.Initialize(hero, input);
+        base.Initialize(hero, heroIndex);
         Hero = hero;
-        _inputValue = input;
-        _resourceIndex = resourceIndex;
+        _heroIndex = heroIndex;
 
         InputManager inputManager = InputManager.Instance;
-        int i = 0;
 
-        foreach (ActionProperties action in hero.actions)
+        string actionKey = inputManager ? inputManager.GetKeyLabel(heroIndex) : string.Empty;
+        _normalSlot = CreateSlot(hero.supportAction, actionKey, _actionsPosition);
+        _slots.Add(_normalSlot);
+
+        ActionProperties special = hero.classAction;
+        if (special != null && special.damageTypes.Count > 0)
         {
-            string actionKey = inputManager ? inputManager.GetKeyLabel(input + i) : string.Empty;
-            ActionSlot slot = Instantiate(_actionPrefab, _actionsPosition);
-            slot.Initialize(action, actionKey);
-            _slots.Add(slot);
-            i++;
+            // se a skill tiver mais de um tipo, o primeiro define o input
+            _specialInput = SkillInput.Create(special.damageTypes[0], this, heroIndex);
+            _specialInput.Completed += HandleSpecialInputCompleted;
+
+            _specialSlot = CreateSlot(special, _specialInput.Label, _actionsPosition);
+            _slots.Add(_specialSlot);
         }
 
-        string resourceKey = inputManager ? inputManager.GetResourceKeyLabel(resourceIndex) : string.Empty;
+        if (inputManager)
+        {
+            inputManager.OnActionButtonPressed += HandleActionButtonPressed;
+        }
 
-        ActionSlot resource = Instantiate(_actionPrefab, _resourcePosition);
-        resource.Initialize(hero.resourceAction, resourceKey);
-        _resourceAction = resource;
-
-        InputManager.Instance.OnActionButtonPressed += HandleActionButtonPressed;
-        InputManager.Instance.OnResourceButtonPressed += HandleResourceButtonPressed;
         UpdateUI();
+    }
+
+    private ActionSlot CreateSlot(ActionProperties action, string key, Transform parent)
+    {
+        ActionSlot slot = Instantiate(_actionPrefab, parent);
+        slot.Initialize(action, key);
+        return slot;
+    }
+
+    private void Update()
+    {
+        if (_specialInput == null) return;
+
+        // o input só acumula progresso quando a skill pode ser usada
+        if (!IsAlive || !_specialSlot.IsReady || !CombatManager.Instance.InCombat)
+        {
+            _specialInput.Reset();
+            return;
+        }
+
+        _specialInput.Update(Time.deltaTime);
     }
 
     public void Dispose()
     {
+        if (_specialInput != null)
+        {
+            _specialInput.Completed -= HandleSpecialInputCompleted;
+            _specialInput.Dispose();
+            _specialInput = null;
+        }
+
         if (!InputManager.Instance) return;
 
         InputManager.Instance.OnActionButtonPressed -= HandleActionButtonPressed;
-        InputManager.Instance.OnResourceButtonPressed -= HandleResourceButtonPressed;
     }
 
     protected override void OnDestroy()
@@ -85,29 +115,44 @@ public class HeroCombatant : Combatant, IDisposable
 
     private void HandleActionButtonPressed(int button)
     {
-        int index = button - _inputValue;
-        if (index < 0 || index >= _slots.Count) return;
+        if (button != _heroIndex) return;
         if (!IsAlive) return;
 
-        TryUseSlot(_slots[index]);
+        TryUseSlot(_normalSlot);
     }
 
-    private void HandleResourceButtonPressed(int button)
+    private void HandleSpecialInputCompleted(IReadOnlyList<Combatant> chosen)
     {
-        if (button != _resourceIndex) return;
         if (!IsAlive) return;
-        if (_resourceAction == null) return;
 
-        TryUseSlot(_resourceAction);
+        if (chosen == null || chosen.Count == 0)
+        {
+            TryUseSlot(_specialSlot);
+            return;
+        }
+
+        CombatManager combat = CombatManager.Instance;
+        Combatant hovered = combat.SelectedCombatant;
+
+        // o TryExecuteAction valida o SelectedCombatant, então aponta pra um alvo do input
+        combat.SelectedCombatant = chosen[0];
+
+        TryUseSlot(_specialSlot, chosen);
+
+        combat.SelectedCombatant = hovered != null && hovered.IsAlive ? hovered : null;
     }
 
-    private bool TryUseSlot(ActionSlot slot)
+    private bool TryUseSlot(ActionSlot slot, IReadOnlyList<Combatant> chosen = null)
     {
         if (!slot.IsReady) return false;
 
         List<Combatant> targets = new();
 
-        if (CombatManager.Instance.SelectedCombatant != null)
+        if (chosen != null)
+        {
+            targets.AddRange(chosen);
+        }
+        else if (CombatManager.Instance.SelectedCombatant != null)
         {
             targets.Add(CombatManager.Instance.SelectedCombatant);
         }

@@ -21,10 +21,6 @@ public class CombatManager : MonoBehaviour
     [Header("Combat values")]
     [SerializeField] private float _critMultiplier = 2f;
 
-    [Header("Effects (em ticks)")]
-    [SerializeField] private int _deflectPerfectWindowTicks = 1;
-    [SerializeField] private int _hastenedTicks = 3;
-
     [Header("Floating Text")]
     [SerializeField] private Color _damageColor;
     [SerializeField] private Color _healColor;
@@ -44,8 +40,7 @@ public class CombatManager : MonoBehaviour
     public IReadOnlyList<Combatant> Heroes => _heroesCombatants;
     public IReadOnlyList<Combatant> Enemies => _enemyCombatants;
     public IReadOnlyList<int> EnemiesAtkPriority => _enemiesAtkPriority;
-    public int DeflectPerfectWindowTicks => _deflectPerfectWindowTicks;
-    public int HastenedTicks => _hastenedTicks;
+
 
     private readonly List<Combatant> _heroesCombatants = new();
     private readonly List<Combatant> _enemyCombatants = new();
@@ -87,16 +82,14 @@ public class CombatManager : MonoBehaviour
     {
         if (_inCombat) return;
 
-        int buttonOffset = 0;
         int heroIndex = 0;
 
         foreach (HeroProperties hero in _heroes)
         {
             HeroCombatant combatant = Instantiate(_heroPrefab, _heroesPosition);
-            combatant.Initialize(hero, buttonOffset, heroIndex);
+            combatant.Initialize(hero, heroIndex);
             _heroesCombatants.Add(combatant);
 
-            buttonOffset += hero.actions.Count;
             heroIndex++;
         }
 
@@ -108,7 +101,7 @@ public class CombatManager : MonoBehaviour
             }
 
             EnemyCombatant combatant = Instantiate(_enemyPrefab, _enemiesPosition);
-            combatant.Initialize(enemy, buttonOffset, tickOffset);
+            combatant.Initialize(enemy, heroIndex, tickOffset);
             _enemyCombatants.Add(combatant);
         }
 

@@ -435,6 +435,7 @@ GameObject:
   m_Component:
   - component: {fileID: 715066393}
   - component: {fileID: 715066392}
+  - component: {fileID: 715066394}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -522,6 +523,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &715066394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715066391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &744382981
 GameObject:
   m_ObjectHideFlags: 0
@@ -710,15 +740,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0bf6137a34f19d34aa3cabee410cfd9c, type: 2}
   _heroes:
   - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
-  - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
-  - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
+  - {fileID: 11400000, guid: 2f88bb5b0559cd349a9fcbc457ecd906, type: 2}
   _heroPrefab: {fileID: 1184397486434144913, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
   _heroesPosition: {fileID: 469799431}
   _enemyPrefab: {fileID: 1729677321356383053, guid: 27e14da469f87ce438a31c06252ab0f2, type: 3}
   _enemiesPosition: {fileID: 1727194594}
   _critMultiplier: 2
-  _deflectPerfectWindowTicks: 1
-  _hastenedTicks: 3
   _damageColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
   _criticalColor: {r: 1, g: 0.71341777, b: 0, a: 1}
