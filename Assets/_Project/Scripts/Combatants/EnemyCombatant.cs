@@ -95,8 +95,8 @@ public class EnemyCombatant : Combatant
         //Switch to appropriate animation State in cases below
         if (state == EnemyCycleState.Action)
         {
-            //Enter action SFX here
             //Enter action VFX here
+            AudioManager.PlayAudio(SoundEffect.ENEMY_ATTACK);
             _backgroundImage.color = Color.red;
         }
         else if (state == EnemyCycleState.Idle)
@@ -180,6 +180,7 @@ public class EnemyCombatant : Combatant
     public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
         //feedbacks de damage aqui
+        AudioManager.PlayAudio(SoundEffect.ENEMY_DAMAGED);
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }
