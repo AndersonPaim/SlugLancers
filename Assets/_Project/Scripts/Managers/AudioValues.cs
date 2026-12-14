@@ -4,5 +4,8 @@ public enum SoundEffect
 
     ATTACK_SLASH = 1,
     ATTACK_PIERCE = 2,
+
+    PLAYER_DAMAGE = 21,
+    
     
 }

@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: _SoundLibrary
   m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
   effects:
+  - {fileID: 11400000, guid: 67332cf6d99553443ba9448e631f0ae1, type: 2}
+  - {fileID: 11400000, guid: 767289d36bc2aff4c828a2c80f37943d, type: 2}
   - {fileID: 11400000, guid: d09e6a864db1085469a85b6044f3b044, type: 2}

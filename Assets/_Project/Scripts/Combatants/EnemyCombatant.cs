@@ -92,11 +92,12 @@ public class EnemyCombatant : Combatant
 
     private void SetState(EnemyCycleState state, int ticks)
     {
+        //Switch to appropriate animation State in cases below
         if (state == EnemyCycleState.Action)
         {
+            //Enter action SFX here
+            //Enter action VFX here
             _backgroundImage.color = Color.red;
-            //start animation pro state aqui
-            //Chamar SFX do ataque aqui
         }
         else if (state == EnemyCycleState.Idle)
         {

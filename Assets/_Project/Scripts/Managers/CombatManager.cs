@@ -225,8 +225,8 @@ public class CombatManager : MonoBehaviour
         {
             if (!target.IsAlive)
             {
-                //Verificar se o ataque não é multihit
-                //Adicionar VFX de ataque aqui
+                //@Anderson TO-DO: Verificar se o ataque não é multihit
+                //Adicionar VFX de ataque do player aqui
                 continue;
             } 
 
