@@ -2,11 +2,34 @@
 
 public static class ScreenHitTest
 {
-    private static readonly Vector3[] Corners = new Vector3[4];
-
-    public static bool SegmentHits(RectTransform target, Vector2 from, Vector2 to)
+    public static bool SegmentHits(Combatant target, Vector2 from, Vector2 to)
     {
-        Rect rect = GetScreenRect(target);
+        Camera camera = Camera.main;
+        SpriteRenderer[] renderers = target.GetComponentsInChildren<SpriteRenderer>();
+
+        if (renderers.Length == 0)
+        {
+            Debug.LogWarning($"{target.name} não tem SpriteRenderer nos filhos", target);
+            return false;
+        }
+
+        foreach (SpriteRenderer renderer in renderers)
+        {
+            if (!renderer.enabled || renderer.sprite == null) continue;
+
+            Bounds bounds = renderer.bounds;
+            Vector2 a = camera.WorldToScreenPoint(bounds.min);
+            Vector2 b = camera.WorldToScreenPoint(bounds.max);
+            Rect rect = Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+
+            if (SegmentHitsRect(from, to, rect)) return true;
+        }
+
+        return false;
+    }
+
+    private static bool SegmentHitsRect(Vector2 from, Vector2 to, Rect rect)
+    {
         Vector2 delta = to - from;
         float enter = 0f;
         float exit = 1f;
@@ -26,17 +49,5 @@ public static class ScreenHitTest
         }
 
         return enter <= exit;
-    }
-
-    private static Rect GetScreenRect(RectTransform rect)
-    {
-        Canvas canvas = rect.GetComponentInParent<Canvas>().rootCanvas;
-        Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-
-        rect.GetWorldCorners(Corners);
-        Vector2 min = RectTransformUtility.WorldToScreenPoint(camera, Corners[0]);
-        Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, Corners[2]);
-
-        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
     }
 }

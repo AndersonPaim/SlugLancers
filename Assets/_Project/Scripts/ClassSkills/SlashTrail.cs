@@ -23,6 +23,8 @@ public class SlashTrail : MaskableGraphic
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
 
+        UiOnTop.Apply(go);
+
         SlashTrail trail = go.AddComponent<SlashTrail>();
         trail._camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         trail.raycastTarget = false;

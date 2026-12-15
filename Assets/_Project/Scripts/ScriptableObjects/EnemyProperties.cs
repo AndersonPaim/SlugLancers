@@ -5,6 +5,9 @@ public class EnemyProperties : CombatantProperties
 {
     public int phase;
 
+    [Header("Visual")] 
+    public EnemyCombatant visualPrefab;
+
     [Header("Cycles")]
     public ActionCyclesProperties cycle1Id;
     public ActionCyclesProperties cycle2Id;

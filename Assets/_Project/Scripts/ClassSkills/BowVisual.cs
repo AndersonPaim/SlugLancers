@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Arco, mira e flecha desenhados direto no Canvas. Criado por código, não precisa de prefab.</summary>
 public class BowVisual : MaskableGraphic
 {
     private const float BowHalfHeight = 45f;
@@ -26,6 +25,8 @@ public class BowVisual : MaskableGraphic
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
 
+        UiOnTop.Apply(go);
+
         BowVisual visual = go.AddComponent<BowVisual>();
         visual._camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         visual.raycastTarget = false;
@@ -38,7 +39,6 @@ public class BowVisual : MaskableGraphic
         return local;
     }
 
-    /// <summary>Arco com a corda puxada, linha tracejada e o alvo.</summary>
     public void DrawAim(Vector2 anchor, Vector2 direction, float pull, float range)
     {
         _lines.Clear();
@@ -48,7 +48,6 @@ public class BowVisual : MaskableGraphic
         Vector2 tipB = anchor - direction * 15f - side * BowHalfHeight;
         Vector2 control = anchor + direction * 55f;
 
-        // curva do arco
         const int Steps = 12;
         Vector2 previous = tipA;
 
@@ -60,13 +59,11 @@ public class BowVisual : MaskableGraphic
             previous = point;
         }
 
-        // corda e flecha
         Vector2 nock = anchor - direction * (15f + Mathf.Min(pull, MaxStringPull));
         AddLine(tipA, nock);
         AddLine(nock, tipB);
         AddArrow(nock + direction * ArrowLength, direction);
 
-        // tracejado da ponta da flecha até o alvo
         Vector2 target = anchor + direction * range;
         float start = Vector2.Dot(nock + direction * ArrowLength - anchor, direction) + DashLength;
 
@@ -81,7 +78,6 @@ public class BowVisual : MaskableGraphic
         SetVerticesDirty();
     }
 
-    /// <summary>Só a flecha voando.</summary>
     public void DrawFlight(Vector2 tip, Vector2 direction)
     {
         _lines.Clear();

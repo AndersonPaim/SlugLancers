@@ -27,6 +27,7 @@ MonoBehaviour:
   resBleeding: 40
   resBurning: 50
   phase: 1
+  visualPrefab: {fileID: 8095772884649334363, guid: 6cab6347d3bf2b641b6104fd4081dd27, type: 3}
   cycle1Id: {fileID: 11400000, guid: b26b7f6310f40ea4cad93d21cb87811d, type: 2}
   cycle2Id: {fileID: 0}
   cycle3Id: {fileID: 0}

@@ -178,7 +178,6 @@ public class EnemyCombatant : Combatant
 
     public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
-        //feedbacks de damage aqui
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }
@@ -187,18 +186,5 @@ public class EnemyCombatant : Combatant
     {
         base.Heal(amount);
         UpdateUI();
-    }
-
-    protected void UpdateUI()
-    {
-        if (CurrentHp != _previousHp)
-        {
-            _hpFlashTween?.Kill();
-            _hpText.color = CurrentHp > _previousHp ? Color.green : Color.red;
-            _hpFlashTween = _hpText.DOColor(Color.white, 0.3f);
-        }
-        
-        _hpText.text = CurrentHp.ToString();
-        _previousHp = CurrentHp;
     }
 }

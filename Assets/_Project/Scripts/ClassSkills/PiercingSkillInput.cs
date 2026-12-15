@@ -124,12 +124,12 @@ public class PiercingSkillInput : SkillInput
         {
             if (combatant is not EnemyCombatant enemy || !enemy.IsAlive) continue;
             if (_targets.Contains(enemy)) continue;
-            if (!ScreenHitTest.SegmentHits(enemy.HitArea, from, to)) continue;
+            if (!ScreenHitTest.SegmentHits(enemy, from, to)) continue;
 
             _targets.Add(enemy);
 
-            enemy.HitArea.DOComplete();
-            enemy.HitArea.DOPunchScale(Vector3.one * 0.2f, 0.15f);
+            enemy.transform.DOComplete();
+            enemy.transform.DOPunchScale(Vector3.one * 0.2f, 0.15f);
         }
     }
 }

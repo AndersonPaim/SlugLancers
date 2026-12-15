@@ -15,8 +15,10 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private List<HeroProperties> _heroes = new();
     [SerializeField] private HeroCombatant _heroPrefab;
     [SerializeField] private Transform _heroesPosition;
-    [SerializeField] private EnemyCombatant _enemyPrefab;
     [SerializeField] private Transform _enemiesPosition;
+
+    [Header("Enemy Formation")]
+    [SerializeField] private float _enemyGap = 50f;
 
     [Header("Combat values")]
     [SerializeField] private float _critMultiplier = 2f;
@@ -100,14 +102,46 @@ public class CombatManager : MonoBehaviour
                 break;
             }
 
-            EnemyCombatant combatant = Instantiate(_enemyPrefab, _enemiesPosition);
+            EnemyCombatant combatant = Instantiate(enemy.visualPrefab, _enemiesPosition);
             combatant.Initialize(enemy, heroIndex, tickOffset);
             _enemyCombatants.Add(combatant);
         }
 
+        ArrangeEnemies();
+
         _inCombat = true;
         _tickRoutine = StartCoroutine(TickLoop());
         OnCombatStarted?.Invoke();
+    }
+
+    public void ArrangeEnemies()
+    {
+        if (_enemyCombatants.Count == 0) return;
+
+        Canvas.ForceUpdateCanvases();
+
+        List<Bounds> bounds = new();
+        float totalWidth = _enemyGap * (_enemyCombatants.Count - 1);
+
+        foreach (Combatant combatant in _enemyCombatants)
+        {
+            EnemyCombatant enemy = (EnemyCombatant)combatant;
+            Bounds area = RectTransformUtility.CalculateRelativeRectTransformBounds(_enemiesPosition, enemy.HitArea);
+
+            bounds.Add(area);
+            totalWidth += area.size.x;
+        }
+
+        float center = _enemiesPosition is RectTransform container ? container.rect.center.x : 0f;
+        float left = center - totalWidth / 2f;
+
+        for (int i = 0; i < _enemyCombatants.Count; i++)
+        {
+            float offset = left + bounds[i].size.x / 2f - bounds[i].center.x;
+            _enemyCombatants[i].transform.localPosition += Vector3.right * offset;
+
+            left += bounds[i].size.x + _enemyGap;
+        }
     }
 
     public void StopCombat()
@@ -273,7 +307,8 @@ public class CombatManager : MonoBehaviour
         go.transform.SetParent(root.transform, false);
         RectTransform rect = (RectTransform)go.transform;
         rect.sizeDelta = new Vector2(200f, 60f);
-        rect.position = target.HPText.transform.position + Vector3.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
+        rect.position = target.transform.position;
+        rect.anchoredPosition += Vector2.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
         TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
         text.text = label;
         text.fontSize = _floatingFontSize;
@@ -283,9 +318,9 @@ public class CombatManager : MonoBehaviour
         text.raycastTarget = false;
         Destroy(go, _floatingLifetime + 0.1f);
 
-        StartCoroutine(AnimateFloatingText(rect, text, root.scaleFactor));
+        StartCoroutine(AnimateFloatingText(rect, text));
     }
-    private IEnumerator AnimateFloatingText(RectTransform rect, TextMeshProUGUI text, float canvasScale)
+    private IEnumerator AnimateFloatingText(RectTransform rect, TextMeshProUGUI text)
     {
         Color baseColor = text.color;
         float elapsed = 0f;
@@ -294,7 +329,7 @@ public class CombatManager : MonoBehaviour
         {
             if (rect == null) yield break;
             elapsed += Time.deltaTime;
-            rect.position += Vector3.up * (_floatingRiseSpeed * canvasScale * Time.deltaTime);
+            rect.anchoredPosition += Vector2.up * (_floatingRiseSpeed * Time.deltaTime);
             float t = elapsed / _floatingLifetime;
             float alpha = t < 0.5f ? 1f : 1f - (t - 0.5f) * 2f;
             text.color = new Color(baseColor.r, baseColor.g, baseColor.b, alpha);

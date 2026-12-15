@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -24,6 +25,10 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     [SerializeField] protected TextMeshProUGUI _hpText;
     [SerializeField] private Image _hpBar;
     [SerializeField] private Image _hpGhostBar;
+    
+    private float _previousHp;
+    private Tween _hpFlashTween;
+    private Tween _damageTween;
 
     protected CombatantProperties Properties;
     protected readonly List<Effect> Effects = new();
@@ -31,7 +36,6 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     public int CurrentHp { get; private set; }
     public int MaxHp => Properties.hp;
     public bool IsAlive => CurrentHp > 0f;
-    public TextMeshProUGUI HPText => _hpText;
     public Image HpBar => _hpBar;
     public Image HpGhostBar => _hpGhostBar;
 
@@ -186,5 +190,44 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
         CurrentHp += healed;
         OnHpChanged?.Invoke(this, healed);
+    }
+    
+    protected void UpdateUI()
+    {
+        float target = MaxHp > 0 ? CurrentHp / (float)MaxHp : 0f;
+        HpBar.fillAmount = target;
+
+        if (HpGhostBar != null)
+        {
+            if (CurrentHp < _previousHp)
+            {
+                _damageTween?.Kill();
+                _damageTween = HpGhostBar.DOFillAmount(target, 0.3f).SetDelay(0.1f);
+            }
+            else if (CurrentHp > _previousHp)
+            {
+                _damageTween?.Kill();
+                HpGhostBar.fillAmount = target;
+            }
+        }
+
+        if (CurrentHp != _previousHp)
+        {
+            _hpFlashTween?.Kill();
+
+            if (_hpText)
+            {
+                _hpText.color = CurrentHp > _previousHp ? Color.green : Color.red;
+            }
+
+            _hpFlashTween = _hpText.DOColor(Color.white, 0.3f);
+        }
+
+        if (_hpText)
+        {
+            _hpText.text = CurrentHp.ToString();
+        }
+
+        _previousHp = CurrentHp;
     }
 }

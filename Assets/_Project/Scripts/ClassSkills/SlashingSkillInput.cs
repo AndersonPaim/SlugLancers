@@ -10,7 +10,6 @@ public class SlashingSkillInput : SkillInput
     private const float IdleTolerance = 5f;
 
     private readonly List<Combatant> _targets = new();
-    private readonly Vector3[] _corners = new Vector3[4];
     private SlashTrail _trail;
     private bool _slashing;
     private Vector2 _lastPosition;
@@ -126,47 +125,12 @@ public class SlashingSkillInput : SkillInput
         {
             if (combatant is not EnemyCombatant enemy || !enemy.IsAlive) continue;
             if (_targets.Contains(enemy)) continue;
-            if (!SegmentHitsRect(from, to, GetScreenRect(enemy.HitArea))) continue;
+            if (!ScreenHitTest.SegmentHits(enemy, from, to)) continue;
 
             _targets.Add(enemy);
 
-            enemy.HitArea.DOComplete();
-            enemy.HitArea.DOPunchScale(Vector3.one * 0.2f, 0.15f);
+            enemy.transform.DOComplete();
+            enemy.transform.DOPunchScale(Vector3.one * 0.2f, 0.15f);
         }
-    }
-
-    private Rect GetScreenRect(RectTransform rect)
-    {
-        Canvas canvas = rect.GetComponentInParent<Canvas>().rootCanvas;
-        Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-
-        rect.GetWorldCorners(_corners);
-        Vector2 min = RectTransformUtility.WorldToScreenPoint(camera, _corners[0]);
-        Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, _corners[2]);
-
-        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-    }
-
-    private static bool SegmentHitsRect(Vector2 from, Vector2 to, Rect rect)
-    {
-        Vector2 delta = to - from;
-        float enter = 0f;
-        float exit = 1f;
-
-        for (int axis = 0; axis < 2; axis++)
-        {
-            if (Mathf.Approximately(delta[axis], 0f))
-            {
-                if (from[axis] < rect.min[axis] || from[axis] > rect.max[axis]) return false;
-                continue;
-            }
-
-            float a = (rect.min[axis] - from[axis]) / delta[axis];
-            float b = (rect.max[axis] - from[axis]) / delta[axis];
-            enter = Mathf.Max(enter, Mathf.Min(a, b));
-            exit = Mathf.Min(exit, Mathf.Max(a, b));
-        }
-
-        return enter <= exit;
     }
 }
