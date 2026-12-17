@@ -169,7 +169,10 @@ public class HeroCombatant : Combatant, IDisposable
 
     public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
     {
-        //Chamar o efeito de take damage aqui
+        //DAMAGE TAKEN FEEDBACK
+        AudioManager.PlayAudio(SoundEffect.PLAYER_DAMAGE);
+
+        transform.DOPunchScale(new Vector3(0.1f, 0.15f, 0.1f), 0.1f, 10, 0.9f);
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }

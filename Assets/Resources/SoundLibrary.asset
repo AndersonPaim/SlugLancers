@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c744f48ba19e3540866e5f44f621b2d, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
+  effects:
+  - {fileID: 11400000, guid: 767289d36bc2aff4c828a2c80f37943d, type: 2}
+  - {fileID: 11400000, guid: d09e6a864db1085469a85b6044f3b044, type: 2}
+  - {fileID: 11400000, guid: e319619dee0f28348afc8c36644c5221, type: 2}
+  - {fileID: 11400000, guid: 317317ec38fedfe4a80912968b71caf2, type: 2}
+  - {fileID: 11400000, guid: 67332cf6d99553443ba9448e631f0ae1, type: 2}

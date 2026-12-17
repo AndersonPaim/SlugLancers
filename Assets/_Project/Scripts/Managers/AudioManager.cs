@@ -42,12 +42,6 @@ public class AudioManager : MonoBehaviour
         if (manager != null) manager.Play(effect, null, 1f, 1f);
     }
 
-    /// <summary>Plays a sound effect in 3D space at a world position.</summary>
-    public static void PlayAudio(SoundEffect effect, Vector3 position)
-    {
-        var manager = Instance;
-        if (manager != null) manager.Play(effect, position, 1f, 1f);
-    }
 
     /// <summary>Plays a sound effect as 2D audio with runtime volume/pitch multipliers on top of its asset settings.</summary>
     public static void PlayAudio(SoundEffect effect, float volumeMultiplier, float pitchMultiplier = 1f)
