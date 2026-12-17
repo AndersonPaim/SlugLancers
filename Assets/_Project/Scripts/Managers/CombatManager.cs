@@ -4,6 +4,15 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
+[Serializable]
+public class RunData
+{
+    public int FloorsBeaten;
+    public int EnemiesSlain;
+    public int DamageDealt;
+    public int DamageTaken;
+}
+
 public class CombatManager : MonoBehaviour
 {
     public static CombatManager Instance { get; private set; }
@@ -11,11 +20,23 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private float _tickDuration = 1f; //duração do tick em segundos
     [SerializeField] private List<int> _ismPool = new();
     [SerializeField] private List<int> _enemiesAtkPriority = new();
-    [SerializeField] private List<EnemyProperties> _enemies = new();
+    [SerializeField] private List<EnemiesGroup> _enemies = new();
     [SerializeField] private List<HeroProperties> _heroes = new();
+    [SerializeField] private List<Transform> _classActionsPos = new();
     [SerializeField] private HeroCombatant _heroPrefab;
     [SerializeField] private Transform _heroesPosition;
     [SerializeField] private Transform _enemiesPosition;
+
+    [Header("Floors")]
+    [SerializeField] private FloorTransitionUI _floorTransitionUI;
+    [SerializeField] private float _victoryDelay = 1f; //tempo para ver o último golpe
+    [SerializeField] private float _transitionDuration = 2f;
+    [SerializeField, TextArea] private List<string> _floorDescriptions = new();
+
+    [Header("Defeat")]
+    [SerializeField] private ResultsUI _resultsScreen;
+    [SerializeField] private GameObject _defeatScreen;
+    [SerializeField] private float _defeatDuration = 2f;
 
     [Header("Enemy Formation")]
     [SerializeField] private float _enemyGap = 50f;
@@ -35,10 +56,13 @@ public class CombatManager : MonoBehaviour
     public Action OnTick;
     public Action OnCombatStarted;
     public Action OnCombatStopped;
+    public Action<int> OnFloorCleared;
 
     [HideInInspector] public Combatant SelectedCombatant;
 
     public bool InCombat => _inCombat;
+    public int CurrentFloor => _currentFloor;
+    public RunData RunData => _runData;
     public IReadOnlyList<Combatant> Heroes => _heroesCombatants;
     public IReadOnlyList<Combatant> Enemies => _enemyCombatants;
     public IReadOnlyList<int> EnemiesAtkPriority => _enemiesAtkPriority;
@@ -47,9 +71,16 @@ public class CombatManager : MonoBehaviour
     private readonly List<Combatant> _heroesCombatants = new();
     private readonly List<Combatant> _enemyCombatants = new();
     private readonly List<Combatant> _targets = new();
+    private readonly List<GameObject> _heroActionObjects = new(); //criados pelos heróis em _classActionsPos
 
     private bool _inCombat;
     private Coroutine _tickRoutine;
+    private Coroutine _transitionRoutine;
+    private int _currentFloor = 1;
+
+    private RunData _runData = new();
+    private readonly Dictionary<Combatant, int> _lastHp = new(); //HP no último frame
+    private readonly HashSet<Combatant> _slainEnemies = new(); //evita contar a mesma morte duas vezes
 
     private void Awake()
     {
@@ -64,11 +95,32 @@ public class CombatManager : MonoBehaviour
 
     private void Start()
     {
+        if (_floorTransitionUI != null) _floorTransitionUI.Hide();
+        if (_defeatScreen != null) _defeatScreen.SetActive(false);
+        if (_resultsScreen != null) _resultsScreen.Hide();
         StartCombat();
+    }
+
+    //LateUpdate pega a morte por qualquer fonte (ataque, tag, efeito) sem alterar a lista durante o OnTick
+    private void LateUpdate()
+    {
+        UpdateRunData(); //antes da vitória, para contar o último golpe
+
+        if (!_inCombat) return;
+
+        //derrota primeiro: se os dois lados morrerem juntos, o jogador perde
+        if (!AnyAlive(_heroesCombatants)) HandleDefeat();
+        else if (!AnyAlive(_enemyCombatants)) HandleVictory();
     }
 
     private void OnDisable()
     {
+        if (_transitionRoutine != null)
+        {
+            StopCoroutine(_transitionRoutine);
+            _transitionRoutine = null;
+        }
+
         StopCombat();
     }
 
@@ -82,20 +134,90 @@ public class CombatManager : MonoBehaviour
 
     public void StartCombat()
     {
-        if (_inCombat) return;
+        if (_inCombat || _transitionRoutine != null) return;
 
+        if (_heroesCombatants.Count == 0) SpawnHeroes();
+        _transitionRoutine = StartCoroutine(FloorRoutine(false));
+    }
+
+    //volta pro floor 1 sem recarregar a cena
+    public void Restart()
+    {
+        if (_transitionRoutine != null)
+        {
+            StopCoroutine(_transitionRoutine);
+            _transitionRoutine = null;
+        }
+
+        StopCombat();
+
+        if (_floorTransitionUI != null) _floorTransitionUI.Hide();
+        if (_defeatScreen != null) _defeatScreen.SetActive(false);
+        if (_resultsScreen != null) _resultsScreen.Hide();
+
+        ClearEnemies();
+        ClearHeroes(); //heróis novos = HP, efeitos e cooldowns zerados
+
+        _currentFloor = 1;
+        _runData = new RunData();
+
+        StartCombat();
+    }
+
+    private void ClearHeroes()
+    {
+        foreach (GameObject actionObject in _heroActionObjects)
+        {
+            if (actionObject == null) continue;
+
+            actionObject.SetActive(false); //sai do layout já, o Destroy só acontece no fim do frame
+            Destroy(actionObject);
+        }
+
+        foreach (Combatant hero in _heroesCombatants)
+        {
+            if (hero == null) continue;
+
+            hero.gameObject.SetActive(false);
+            Destroy(hero.gameObject);
+        }
+
+        _heroActionObjects.Clear();
+        _heroesCombatants.Clear();
+        _lastHp.Clear();
+        SelectedCombatant = null;
+    }
+
+    private void SpawnHeroes()
+    {
         int heroIndex = 0;
 
         foreach (HeroProperties hero in _heroes)
         {
             HeroCombatant combatant = Instantiate(_heroPrefab, _heroesPosition);
-            combatant.Initialize(hero, heroIndex);
+            Transform actionsPos = _classActionsPos[heroIndex];
+            int childCount = actionsPos.childCount;
+
+            combatant.Initialize(hero, heroIndex, actionsPos);
+
+            //guarda só o que o herói criou, para remover no Restart
+            for (int i = childCount; i < actionsPos.childCount; i++)
+            {
+                _heroActionObjects.Add(actionsPos.GetChild(i).gameObject);
+            }
+
             _heroesCombatants.Add(combatant);
 
             heroIndex++;
         }
+    }
 
-        foreach (EnemyProperties enemy in _enemies)
+    private void SpawnEnemies()
+    {
+        List<EnemyProperties> enemies = _enemies[UnityEngine.Random.Range(0, _enemies.Count)].enemies;
+        int enemyIndex = _heroesCombatants.Count;
+
+        foreach (EnemyProperties enemy in enemies)
         {
             if (!TryGetFreeOffset(out int tickOffset))
             {
@@ -103,15 +225,141 @@ public class CombatManager : MonoBehaviour
             }
 
             EnemyCombatant combatant = Instantiate(enemy.visualPrefab, _enemiesPosition);
-            combatant.Initialize(enemy, heroIndex, tickOffset);
+            combatant.Initialize(enemy, enemyIndex, tickOffset);
             _enemyCombatants.Add(combatant);
         }
 
         ArrangeEnemies();
+    }
+
+    private void ClearEnemies()
+    {
+        if (SelectedCombatant is EnemyCombatant) SelectedCombatant = null;
+
+        foreach (Combatant combatant in _enemyCombatants)
+        {
+            if (combatant != null) Destroy(combatant.gameObject);
+        }
+
+        foreach (Combatant combatant in _enemyCombatants)
+        {
+            _lastHp.Remove(combatant);
+        }
+
+        _slainEnemies.Clear();
+        _enemyCombatants.Clear();
+        _targets.Clear();
+    }
+
+    //compara o HP entre frames, assim conta dano de qualquer fonte (ataque, tag, efeito)
+    private void UpdateRunData()
+    {
+        foreach (Combatant hero in _heroesCombatants)
+        {
+            _runData.DamageTaken += ConsumeHpLoss(hero);
+        }
+
+        foreach (Combatant enemy in _enemyCombatants)
+        {
+            _runData.DamageDealt += ConsumeHpLoss(enemy);
+
+            if (enemy != null && !enemy.IsAlive && _slainEnemies.Add(enemy))
+                _runData.EnemiesSlain++;
+        }
+    }
+
+    private int ConsumeHpLoss(Combatant combatant)
+    {
+        if (combatant == null) return 0;
+
+        int hp = Mathf.Max(combatant.CurrentHp, 0); //overkill não conta
+        int loss = _lastHp.TryGetValue(combatant, out int last) ? Mathf.Max(last - hp, 0) : 0;
+        _lastHp[combatant] = hp;
+
+        return loss;
+    }
+
+    private void BeginCombat()
+    {
+        //sem inimigos o LateUpdate daria vitória em loop
+        if (_enemyCombatants.Count == 0)
+        {
+            Debug.LogError("Nenhum inimigo criado. Verifique _enemies e _ismPool.", this);
+            return;
+        }
+
+        UpdateRunData(); //registra o HP inicial de todos
 
         _inCombat = true;
         _tickRoutine = StartCoroutine(TickLoop());
         OnCombatStarted?.Invoke();
+    }
+
+    private void HandleVictory()
+    {
+        StopCombat();
+        _runData.FloorsBeaten++;
+        OnFloorCleared?.Invoke(_currentFloor);
+        _transitionRoutine = StartCoroutine(FloorRoutine(true));
+    }
+
+    private void HandleDefeat()
+    {
+        StopCombat();
+        _transitionRoutine = StartCoroutine(DefeatRoutine());
+    }
+
+    private IEnumerator DefeatRoutine()
+    {
+        yield return new WaitForSeconds(_victoryDelay); //mesmo tempo para ver o último golpe
+
+        if (_defeatScreen != null)
+        {
+            _defeatScreen.transform.SetAsLastSibling();
+            _defeatScreen.SetActive(true);
+        }
+
+        ClearEnemies();
+
+        yield return new WaitForSeconds(_defeatDuration);
+
+        if (_defeatScreen != null) _defeatScreen.SetActive(false);
+        if (_resultsScreen != null) _resultsScreen.Show(_runData);
+
+        //_transitionRoutine continua preenchida para StartCombat não reiniciar por trás da tela
+    }
+
+    //advanceFloor = false no início do jogo, true após uma vitória
+    private IEnumerator FloorRoutine(bool advanceFloor)
+    {
+        if (advanceFloor)
+        {
+            yield return new WaitForSeconds(_victoryDelay);
+            _currentFloor++;
+        }
+
+        if (_floorTransitionUI != null)
+        {
+            _floorTransitionUI.Show(_currentFloor, GetFloorDescription(_currentFloor));
+        }
+
+        if (advanceFloor) ClearEnemies();
+
+        yield return new WaitForSeconds(_transitionDuration);
+
+        if (_floorTransitionUI != null) _floorTransitionUI.Hide();
+
+        SpawnEnemies(); //só depois que a transição some
+
+        _transitionRoutine = null;
+        BeginCombat();
+    }
+
+    private string GetFloorDescription(int floor)
+    {
+        if (_floorDescriptions.Count == 0) return string.Empty;
+
+        return _floorDescriptions[(floor - 1) % _floorDescriptions.Count];
     }
 
     public void ArrangeEnemies()
@@ -203,18 +451,11 @@ public class CombatManager : MonoBehaviour
         return false;
     }
 
-    /*private void HandleCombatantDied(Combatant dead)
-    {
-        if (!_inCombat) return;
-        if (!AnyAlive(_enemyCombatants));
-        else if (!AnyAlive(_heroes));
-    }*/
-
     private static bool AnyAlive(List<Combatant> list)
     {
         foreach (Combatant combatant in list)
         {
-            if (combatant.IsAlive) return true;
+            if (combatant != null && combatant.IsAlive) return true;
         }
 
         return false;

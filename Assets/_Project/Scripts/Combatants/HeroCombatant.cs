@@ -9,7 +9,6 @@ public class HeroCombatant : Combatant, IDisposable
 {
     [SerializeField] private ActionSlot _actionPrefab;
     [SerializeField] private Transform _actionsPosition;
-    [SerializeField] private Transform _resourcePosition;
 
     public HeroProperties Hero { get; private set; }
     public Combatant SelectedTarget { get; set; }
@@ -25,7 +24,7 @@ public class HeroCombatant : Combatant, IDisposable
     private Tween _hpFlashTween;
     private Tween _damageTween;
 
-    public void Initialize(HeroProperties hero, int heroIndex)
+    public void Initialize(HeroProperties hero, int heroIndex, Transform classActionPos)
     {
         base.Initialize(hero, heroIndex);
         Hero = hero;
@@ -37,14 +36,13 @@ public class HeroCombatant : Combatant, IDisposable
         _normalSlot = CreateSlot(hero.supportAction, actionKey, _actionsPosition);
         _slots.Add(_normalSlot);
 
-        ActionProperties special = hero.classAction;
-        if (special != null && special.damageTypes.Count > 0)
+        ActionProperties classAction = hero.classAction;
+        if (classAction != null && classAction.damageTypes.Count > 0)
         {
-            // se a skill tiver mais de um tipo, o primeiro define o input
-            _specialInput = SkillInput.Create(special.damageTypes[0], this, heroIndex);
+            _specialInput = SkillInput.Create(classAction.damageTypes[0], this, heroIndex);
             _specialInput.Completed += HandleSpecialInputCompleted;
 
-            _specialSlot = CreateSlot(special, _specialInput.Label, _actionsPosition);
+            _specialSlot = CreateSlot(classAction, _specialInput.Label, classActionPos);
             _slots.Add(_specialSlot);
         }
 
