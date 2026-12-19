@@ -28,12 +28,15 @@ public class EnemyCombatant : Combatant
     private float _previousHp;
     private Tween _hpFlashTween;
 
+    private Animator animator;
     public void Initialize(EnemyProperties enemy, int index, int tickOffset)
     {
         base.Initialize(enemy, index);
         EnemyProperties = enemy;
         _tickOffset = tickOffset;
         _nameText.text = enemy.displayName;
+
+        animator = GetComponent<Animator>();
 
         _cycles.Clear();
         AddCycle(enemy.cycle1Id);
@@ -43,7 +46,7 @@ public class EnemyCombatant : Combatant
         _cycleIndex = 0;
 
         SetState(EnemyCycleState.Idle, _cycles[0].idleTicks + _tickOffset);
-
+        
         UpdateUI();
     }
     
@@ -103,14 +106,17 @@ public class EnemyCombatant : Combatant
         {
             //Enter action VFX here
             AudioManager.PlayAudio(SoundEffect.ENEMY_ATTACK);
+            //animator.CrossFade("idle_idle", 0.2f);
             _backgroundImage.color = Color.red;
         }
         else if (state == EnemyCycleState.Idle)
         {
+            animator.Play("idle_idle");
             _backgroundImage.color = Color.green;
         }
         else if (state == EnemyCycleState.Windup)
         {
+            animator.Play("to_windup");
             _backgroundImage.color = Color.yellow;
         }
 
