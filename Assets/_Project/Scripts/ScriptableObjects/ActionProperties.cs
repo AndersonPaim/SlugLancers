@@ -9,7 +9,7 @@ public enum CombatTags
  
 public enum DamageTypes
 {
-    Slashing, Piercing, Crushing, Acidic, Saline, Divine, Arcane, Healing
+    Slashing, Piercing, Crushing, Acidic, Saline, Divine, Arcane, Healing, Bleeding
 }
  
 [CreateAssetMenu(menuName = "ScriptableObjects/Actions/ActionProperties", fileName = "ActionProperties")]

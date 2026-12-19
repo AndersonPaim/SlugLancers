@@ -9,8 +9,10 @@ public enum EnemyCycleState { Idle, Windup, Action }
 public class EnemyCombatant : Combatant
 {
     [SerializeField] private TextMeshProUGUI _statusText;
+    [SerializeField] private TextMeshProUGUI _nameText;
     [SerializeField] private Image _backgroundImage;
-
+    [SerializeField] private Animator _animator;
+    
     private int _tickOffset;
 
     public EnemyProperties EnemyProperties { get; private set; }
@@ -31,6 +33,7 @@ public class EnemyCombatant : Combatant
         base.Initialize(enemy, index);
         EnemyProperties = enemy;
         _tickOffset = tickOffset;
+        _nameText.text = enemy.displayName;
 
         _cycles.Clear();
         AddCycle(enemy.cycle1Id);
@@ -43,10 +46,13 @@ public class EnemyCombatant : Combatant
 
         UpdateUI();
     }
-
+    
     public override void Parry()
     {
-        Advance();
+        Debug.Log("PARRY");
+        _cycleIndex = (_cycleIndex + 1) % _cycles.Count;
+        SetState(EnemyCycleState.Idle, _cycles[_cycleIndex].idleTicks + _tickOffset);
+        CombatManager.Instance.SpawnFloatingText(this, "PARRIED", Color.purple);
     }
 
     private void AddCycle(ActionCyclesProperties cycle)
@@ -177,12 +183,28 @@ public class EnemyCombatant : Combatant
             _tickOffset = newOffset;
     }
 
-    public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
+    public override void TakeDamage(float amount, List<DamageTypes> damageTypes,  bool critical = false, bool ignoreDefense = false)
     {
         //feedbacks de damage aqui
         AudioManager.PlayAudio(SoundEffect.ENEMY_DAMAGED);
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
+    }
+
+    public override void Die()
+    {
+        base.Die();
+        _nameText.color = Color.gray5;
+        
+        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            Color c = sr.color;
+            sr.DOColor(Color.gray2, 0.1f);
+        }
+        
+        _statusText.gameObject.SetActive(false);
+        _backgroundImage.enabled = false;
+        _animator.speed = 0f;
     }
 
     public override void Heal(float amount)

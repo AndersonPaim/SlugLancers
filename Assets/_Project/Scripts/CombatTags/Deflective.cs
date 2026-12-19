@@ -22,11 +22,12 @@ public class Deflective : CombatTag
 
             if (enemyCombatant != null)
             {
+                Debug.Log("TRY PARRY: " + enemyCombatant.TicksLeft);
                 if (enemyCombatant.State == EnemyCycleState.Action)
                 {
                     if (enemyCombatant.TicksLeft <= _perfectParryWindow)
                     {
-                        enemyCombatant.HasParried = true;
+                        enemyCombatant.Parry();
                     }
 
                     if (enemyCombatant.TicksLeft <= _perfectParryWindow)

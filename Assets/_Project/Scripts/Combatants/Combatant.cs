@@ -6,7 +6,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public enum EffectType { Bleeding, Hastened }
+public enum EffectType { Bleeding, Hastened, Shielded }
+
+public enum BlockResult { None, Blocked, PerfectBlock }
 
 public class Effect
 {
@@ -15,6 +17,8 @@ public class Effect
     public int TotalTicks;
     public int Age;
     public float Value;
+    public int PerfectWindow;
+    public float PerfectValue;
 }
 
 public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
@@ -25,7 +29,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     [SerializeField] protected TextMeshProUGUI _hpText;
     [SerializeField] private Image _hpBar;
     [SerializeField] private Image _hpGhostBar;
-    
+
     private float _previousHp;
     private Tween _hpFlashTween;
     private Tween _damageTween;
@@ -36,6 +40,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     public int CurrentHp { get; private set; }
     public int MaxHp => Properties.hp;
     public bool IsAlive => CurrentHp > 0f;
+    public bool IsBlocking => HasEffect(EffectType.Shielded);
     public Image HpBar => _hpBar;
     public Image HpGhostBar => _hpGhostBar;
 
@@ -45,8 +50,6 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     public event Action<Effect> OnEffectUpdated;
     public event Action<Effect> OnEffectRemoved;
 
-    public bool HasParried = false;
-
     public virtual void Parry()
     {
         CombatManager.Instance.SpawnFloatingText(this, "PARRY", Color.blueViolet);
@@ -54,7 +57,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(!IsAlive) return;
+        if (!IsAlive) return;
         CombatManager.Instance.SelectedCombatant = this;
         _selectedBG.enabled = true;
     }
@@ -86,10 +89,10 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     }
 
     protected abstract void HandleTick();
-    
+
     public bool HasEffect(EffectType type) => Effects.Exists(e => e.Type == type);
 
-    public void AddEffect(EffectType type, int ticks, float value = 0f)
+    public void AddEffect(EffectType type, int ticks, float value = 0f, int perfectWindow = 0, float perfectValue = 0f)
     {
         Effect existing = Effects.Find(e => e.Type == type);
 
@@ -99,11 +102,21 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
             existing.TotalTicks = ticks;
             existing.Age = 0;
             existing.Value = value;
+            existing.PerfectWindow = perfectWindow;
+            existing.PerfectValue = perfectValue;
             OnEffectUpdated?.Invoke(existing);
             return;
         }
 
-        Effect effect = new Effect { Type = type, TicksLeft = ticks, TotalTicks = ticks, Value = value };
+        Effect effect = new Effect
+        {
+            Type = type,
+            TicksLeft = ticks,
+            TotalTicks = ticks,
+            Value = value,
+            PerfectWindow = perfectWindow,
+            PerfectValue = perfectValue
+        };
         Effects.Add(effect);
         OnEffectAdded?.Invoke(effect);
     }
@@ -129,13 +142,15 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
             switch (effect.Type)
             {
-                // case EffectType.Poison: TakeDamage(effect.Value,)
+                case EffectType.Bleeding:
+                    TakeDamage(effect.Value, new List<DamageTypes> { DamageTypes.Bleeding });
+                    break;
             }
 
             OnEffectUpdated?.Invoke(effect);
         }
     }
-    
+
     private void ClearEffects()
     {
         for (int i = Effects.Count - 1; i >= 0; i--)
@@ -146,21 +161,35 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         }
     }
 
-    public bool OnIncomingHit()
+    public BlockResult OnOutgoingHit(bool attackBreaches, out float damageMultiplier)
     {
-        return false;
+        damageMultiplier = 1f;
+
+        Effect shield = Effects.Find(e => e.Type == EffectType.Shielded);
+        if (shield == null) return BlockResult.None;
+
+        if (shield.Age <= shield.PerfectWindow)
+        {
+            damageMultiplier = 1f - Mathf.Clamp01(shield.PerfectValue);
+            return damageMultiplier <= 0f ? BlockResult.PerfectBlock : BlockResult.Blocked;
+        }
+
+        if (attackBreaches) return BlockResult.None;
+
+        damageMultiplier = 1f - Mathf.Clamp01(shield.Value);
+        return BlockResult.Blocked;
     }
 
-    public virtual void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
+    public virtual void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false, bool ignoreDefense = false)
     {
         if (GetComponent<EnemyCombatant>() != null)
         {
             Debug.Log("ENEMY TAKE DAMAGE: " + amount);
         }
-    
+
         if (!IsAlive) return;
 
-        float modifier = Properties.GetDamageModifier(damageTypes);
+        float modifier = ignoreDefense ? 1f : Properties.GetDamageModifier(damageTypes);
         int final = Mathf.Clamp(Mathf.RoundToInt(amount * modifier), 0, CurrentHp);
 
         CurrentHp -= final;
@@ -168,16 +197,21 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
 
         if (!IsAlive)
         {
-            ClearEffects();
-            OnDied?.Invoke(this);
+            Die();
+        }
+    }
 
-            if (_aliveUI) _aliveUI.SetActive(false);
-            if (_deadUI) _deadUI.SetActive(true);
-            
-            if (CombatManager.Instance.SelectedCombatant == this)
-            {
-                CombatManager.Instance.SelectedCombatant = null;
-            }
+    public virtual void Die()
+    {
+        ClearEffects();
+        OnDied?.Invoke(this);
+
+        if (_aliveUI) _aliveUI.SetActive(false);
+        if (_deadUI) _deadUI.SetActive(true);
+
+        if (CombatManager.Instance.SelectedCombatant == this)
+        {
+            CombatManager.Instance.SelectedCombatant = null;
         }
     }
 
@@ -191,7 +225,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         CurrentHp += healed;
         OnHpChanged?.Invoke(this, healed);
     }
-    
+
     protected void UpdateUI()
     {
         float target = MaxHp > 0 ? CurrentHp / (float)MaxHp : 0f;

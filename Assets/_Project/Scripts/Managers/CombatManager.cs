@@ -17,7 +17,7 @@ public class CombatManager : MonoBehaviour
 {
     public static CombatManager Instance { get; private set; }
 
-    [SerializeField] private float _tickDuration = 1f; //duração do tick em segundos
+    [SerializeField] private float _tickDuration = 1f;
     [SerializeField] private List<int> _ismPool = new();
     [SerializeField] private List<int> _enemiesAtkPriority = new();
     [SerializeField] private List<EnemiesGroup> _enemies = new();
@@ -29,7 +29,7 @@ public class CombatManager : MonoBehaviour
 
     [Header("Floors")]
     [SerializeField] private FloorTransitionUI _floorTransitionUI;
-    [SerializeField] private float _victoryDelay = 1f; //tempo para ver o último golpe
+    [SerializeField] private float _victoryDelay = 1f;
     [SerializeField] private float _transitionDuration = 2f;
     [SerializeField, TextArea] private List<string> _floorDescriptions = new();
 
@@ -45,6 +45,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private float _critMultiplier = 2f;
 
     [Header("Floating Text")]
+    [SerializeField] private Canvas _floatingCanvas;
     [SerializeField] private Color _damageColor;
     [SerializeField] private Color _healColor;
     [SerializeField] private Color _criticalColor;
@@ -67,11 +68,10 @@ public class CombatManager : MonoBehaviour
     public IReadOnlyList<Combatant> Enemies => _enemyCombatants;
     public IReadOnlyList<int> EnemiesAtkPriority => _enemiesAtkPriority;
 
-
     private readonly List<Combatant> _heroesCombatants = new();
     private readonly List<Combatant> _enemyCombatants = new();
     private readonly List<Combatant> _targets = new();
-    private readonly List<GameObject> _heroActionObjects = new(); //criados pelos heróis em _classActionsPos
+    private readonly List<GameObject> _heroActionObjects = new();
 
     private bool _inCombat;
     private Coroutine _tickRoutine;
@@ -79,8 +79,8 @@ public class CombatManager : MonoBehaviour
     private int _currentFloor = 1;
 
     private RunData _runData = new();
-    private readonly Dictionary<Combatant, int> _lastHp = new(); //HP no último frame
-    private readonly HashSet<Combatant> _slainEnemies = new(); //evita contar a mesma morte duas vezes
+    private readonly Dictionary<Combatant, int> _lastHp = new();
+    private readonly HashSet<Combatant> _slainEnemies = new();
 
     private void Awake()
     {
@@ -101,14 +101,12 @@ public class CombatManager : MonoBehaviour
         StartCombat();
     }
 
-    //LateUpdate pega a morte por qualquer fonte (ataque, tag, efeito) sem alterar a lista durante o OnTick
     private void LateUpdate()
     {
-        UpdateRunData(); //antes da vitória, para contar o último golpe
+        UpdateRunData();
 
         if (!_inCombat) return;
 
-        //derrota primeiro: se os dois lados morrerem juntos, o jogador perde
         if (!AnyAlive(_heroesCombatants)) HandleDefeat();
         else if (!AnyAlive(_enemyCombatants)) HandleVictory();
     }
@@ -140,7 +138,6 @@ public class CombatManager : MonoBehaviour
         _transitionRoutine = StartCoroutine(FloorRoutine(false));
     }
 
-    //volta pro floor 1 sem recarregar a cena
     public void Restart()
     {
         if (_transitionRoutine != null)
@@ -156,7 +153,7 @@ public class CombatManager : MonoBehaviour
         if (_resultsScreen != null) _resultsScreen.Hide();
 
         ClearEnemies();
-        ClearHeroes(); //heróis novos = HP, efeitos e cooldowns zerados
+        ClearHeroes();
 
         _currentFloor = 1;
         _runData = new RunData();
@@ -170,7 +167,7 @@ public class CombatManager : MonoBehaviour
         {
             if (actionObject == null) continue;
 
-            actionObject.SetActive(false); //sai do layout já, o Destroy só acontece no fim do frame
+            actionObject.SetActive(false);
             Destroy(actionObject);
         }
 
@@ -200,7 +197,6 @@ public class CombatManager : MonoBehaviour
 
             combatant.Initialize(hero, heroIndex, actionsPos);
 
-            //guarda só o que o herói criou, para remover no Restart
             for (int i = childCount; i < actionsPos.childCount; i++)
             {
                 _heroActionObjects.Add(actionsPos.GetChild(i).gameObject);
@@ -251,7 +247,6 @@ public class CombatManager : MonoBehaviour
         _targets.Clear();
     }
 
-    //compara o HP entre frames, assim conta dano de qualquer fonte (ataque, tag, efeito)
     private void UpdateRunData()
     {
         foreach (Combatant hero in _heroesCombatants)
@@ -272,7 +267,7 @@ public class CombatManager : MonoBehaviour
     {
         if (combatant == null) return 0;
 
-        int hp = Mathf.Max(combatant.CurrentHp, 0); //overkill não conta
+        int hp = Mathf.Max(combatant.CurrentHp, 0);
         int loss = _lastHp.TryGetValue(combatant, out int last) ? Mathf.Max(last - hp, 0) : 0;
         _lastHp[combatant] = hp;
 
@@ -281,14 +276,12 @@ public class CombatManager : MonoBehaviour
 
     private void BeginCombat()
     {
-        //sem inimigos o LateUpdate daria vitória em loop
         if (_enemyCombatants.Count == 0)
         {
-            Debug.LogError("Nenhum inimigo criado. Verifique _enemies e _ismPool.", this);
             return;
         }
 
-        UpdateRunData(); //registra o HP inicial de todos
+        UpdateRunData();
 
         _inCombat = true;
         _tickRoutine = StartCoroutine(TickLoop());
@@ -311,7 +304,7 @@ public class CombatManager : MonoBehaviour
 
     private IEnumerator DefeatRoutine()
     {
-        yield return new WaitForSeconds(_victoryDelay); //mesmo tempo para ver o último golpe
+        yield return new WaitForSeconds(_victoryDelay);
 
         if (_defeatScreen != null)
         {
@@ -325,11 +318,8 @@ public class CombatManager : MonoBehaviour
 
         if (_defeatScreen != null) _defeatScreen.SetActive(false);
         if (_resultsScreen != null) _resultsScreen.Show(_runData);
-
-        //_transitionRoutine continua preenchida para StartCombat não reiniciar por trás da tela
     }
 
-    //advanceFloor = false no início do jogo, true após uma vitória
     private IEnumerator FloorRoutine(bool advanceFloor)
     {
         if (advanceFloor)
@@ -349,7 +339,7 @@ public class CombatManager : MonoBehaviour
 
         if (_floorTransitionUI != null) _floorTransitionUI.Hide();
 
-        SpawnEnemies(); //só depois que a transição some
+        SpawnEnemies();
 
         _transitionRoutine = null;
         BeginCombat();
@@ -464,26 +454,23 @@ public class CombatManager : MonoBehaviour
     public bool TryExecuteAction(ActionProperties action, Combatant source, List<Combatant> targets)
     {
         if (!_inCombat) return false;
-        
+
         if (action.damage > 0 && SelectedCombatant != null && source.GetComponent<HeroCombatant>())
         {
             if (action.damageTypes.Contains(DamageTypes.Healing) && SelectedCombatant.GetComponent<EnemyCombatant>())
-                return false; //cant heal enemies
+                return false;
             if (!action.damageTypes.Contains(DamageTypes.Healing) && SelectedCombatant.GetComponent<HeroCombatant>())
-                return false; //cant damage allies
+                return false;
         }
-
-        /*if (action.combatTags.Contains(CombatTags.Serrated))
-        {
-            source.AddEffect(EffectType.Bleeding, 10); //TODO GET STATUS EFFECT DURATION
-        }*/
 
         if (action.damage > 0)
         {
             if (targets.Count == 0) return false;
             Execute(action, source, targets);
         }
-        
+
+        Debug.Log("TRY EXECUTE ACTION: " + action.combatTags.Count);
+
         foreach (CombatTag tag in action.combatTags)
         {
             tag.OnExecute(action, source, targets);
@@ -494,19 +481,35 @@ public class CombatManager : MonoBehaviour
 
     private void Execute(ActionProperties action, Combatant source, List<Combatant> targets)
     {
-        //@Anderson Pensar onde exatamente pegar a posição do mouse nessa cena
         bool isHeal = action.damageTypes.Contains(DamageTypes.Healing);
+
+        Breaching breaching = null;
+        foreach (CombatTag tag in action.combatTags)
+        {
+            if (tag is Breaching b) { breaching = b; break; }
+        }
+
+        float blockMultiplier = 1f;
+
+        if (!isHeal)
+        {
+            BlockResult block = source.OnOutgoingHit(breaching != null, out blockMultiplier);
+
+            if (block == BlockResult.PerfectBlock)
+            {
+                SpawnFloatingText(source, "PERFECT BLOCK", Color.darkRed);
+                return;
+            }
+
+            if (block == BlockResult.Blocked)
+            {
+                SpawnFloatingText(source, "PARTIAL BLOCK", Color.crimson);
+            }
+        }
+
         foreach (Combatant target in targets)
         {
-            if (!target.IsAlive)
-            {
-                //@Anderson TO-DO: Verificar se o ataque não é multihit
-                //Adicionar VFX de ataque do player aqui
-                continue;
-            } 
-
-
-            if (!isHeal && target.OnIncomingHit()) continue; // aparado: sem dano nem texto
+            if (!target.IsAlive) continue;
 
             int hpBefore = target.CurrentHp;
             bool isCrit = false;
@@ -517,9 +520,16 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
-                isCrit = UnityEngine.Random.value * 100f < action.critChance;
+                bool perfect = breaching != null && breaching.IsPerfectBreach(target);
+                bool breached = breaching != null && breaching.IsBreaching(target);
+
+                if (perfect) SpawnFloatingText(target, "PERFECT BREACH!", Color.orange);
+                else if (breached) SpawnFloatingText(target, "BREACH", Color.yellow);
+
+                isCrit = perfect || UnityEngine.Random.value * 100f < action.critChance;
                 float damage = isCrit ? action.damage * _critMultiplier : action.damage;
-                target.TakeDamage(damage, action.damageTypes, isCrit);
+                damage *= blockMultiplier;
+                target.TakeDamage(damage, action.damageTypes, isCrit, breached);
             }
 
             int amount = Mathf.Abs(target.CurrentHp - hpBefore);
@@ -529,7 +539,6 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-    //TEMPORARY DAMAGE FEEDBACK
     private void SpawnFloatingText(Combatant target, int amount, bool isHeal, bool isCrit)
     {
         string label = isHeal ? $"+{amount}" : amount.ToString();
@@ -540,15 +549,14 @@ public class CombatManager : MonoBehaviour
 
     public void SpawnFloatingText(Combatant target, string label, Color color)
     {
-        Canvas canvas = target.GetComponentInParent<Canvas>();
-        if (canvas == null) return;
+        Canvas root = ResolveCanvas(target);
+        if (root == null) return;
 
-        Canvas root = canvas.rootCanvas;
         GameObject go = new GameObject("FloatingText", typeof(RectTransform));
         go.transform.SetParent(root.transform, false);
         RectTransform rect = (RectTransform)go.transform;
         rect.sizeDelta = new Vector2(200f, 60f);
-        rect.position = target.transform.position;
+        rect.position = GetFeedbackPosition(target, root);
         rect.anchoredPosition += Vector2.right * UnityEngine.Random.Range(-_floatingRandomOffsetX, _floatingRandomOffsetX);
         TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
         text.text = label;
@@ -561,6 +569,31 @@ public class CombatManager : MonoBehaviour
 
         StartCoroutine(AnimateFloatingText(rect, text));
     }
+
+    private Canvas ResolveCanvas(Combatant target)
+    {
+        if (_floatingCanvas != null) return _floatingCanvas.rootCanvas;
+
+        Canvas canvas = target.GetComponentInParent<Canvas>();
+        if (canvas == null) canvas = target.GetComponentInChildren<Canvas>(true);
+
+        return canvas != null ? canvas.rootCanvas : null;
+    }
+
+    private Vector3 GetFeedbackPosition(Combatant target, Canvas root)
+    {
+        if (_floatingCanvas == null || target.GetComponentInParent<Canvas>() == _floatingCanvas.rootCanvas)
+            return target.transform.position;
+        Camera cam = Camera.main;
+        Vector3 screen = cam != null ? cam.WorldToScreenPoint(target.transform.position) : target.transform.position;
+
+        if (root.renderMode == RenderMode.ScreenSpaceOverlay) return screen;
+
+        RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            (RectTransform)root.transform, screen, root.worldCamera, out Vector3 world);
+        return world;
+    }
+
     private IEnumerator AnimateFloatingText(RectTransform rect, TextMeshProUGUI text)
     {
         Color baseColor = text.color;

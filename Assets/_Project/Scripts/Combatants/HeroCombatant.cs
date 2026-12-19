@@ -19,6 +19,7 @@ public class HeroCombatant : Combatant, IDisposable
     private ActionSlot _specialSlot;
     private ActionSlot _resourceAction;
     private SkillInput _specialInput;
+    private SkillInput _shieldInput;
     private int _heroIndex;
     private float _previousHp;
     private Tween _hpFlashTween;
@@ -32,18 +33,28 @@ public class HeroCombatant : Combatant, IDisposable
 
         InputManager inputManager = InputManager.Instance;
 
-        string actionKey = inputManager ? inputManager.GetKeyLabel(heroIndex) : string.Empty;
+        _shieldInput = SkillInput.CreateForTags(hero.supportAction, this, heroIndex);
+        string actionKey = _shieldInput != null ? _shieldInput.Label : inputManager ? inputManager.GetKeyLabel(heroIndex) : string.Empty;
         _normalSlot = CreateSlot(hero.supportAction, actionKey, _actionsPosition);
         _slots.Add(_normalSlot);
 
-        ActionProperties classAction = hero.classAction;
-        if (classAction != null && classAction.damageTypes.Count > 0)
+        if (_shieldInput != null)
         {
-            _specialInput = SkillInput.Create(classAction.damageTypes[0], this, heroIndex);
-            _specialInput.Completed += HandleSpecialInputCompleted;
+            _shieldInput.Completed += HandleShieldInputCompleted;
+        }
 
-            _specialSlot = CreateSlot(classAction, _specialInput.Label, classActionPos);
-            _slots.Add(_specialSlot);
+        ActionProperties classAction = hero.classAction;
+        if (classAction != null)
+        {
+            _specialInput = SkillInput.Create(classAction, this, heroIndex);
+
+            if (_specialInput != null)
+            {
+                _specialInput.Completed += HandleSpecialInputCompleted;
+
+                _specialSlot = CreateSlot(classAction, _specialInput.Label, classActionPos);
+                _slots.Add(_specialSlot);
+            }
         }
 
         if (inputManager)
@@ -63,16 +74,21 @@ public class HeroCombatant : Combatant, IDisposable
 
     private void Update()
     {
-        if (_specialInput == null) return;
+        UpdateInput(_specialInput, _specialSlot);
+        UpdateInput(_shieldInput, _normalSlot);
+    }
 
-        // o input só acumula progresso quando a skill pode ser usada
-        if (!IsAlive || !_specialSlot.IsReady || !CombatManager.Instance.InCombat)
+    private void UpdateInput(SkillInput input, ActionSlot slot)
+    {
+        if (input == null) return;
+
+        if (!IsAlive || !slot.IsReady || !CombatManager.Instance.InCombat)
         {
-            _specialInput.Reset();
+            input.Reset();
             return;
         }
 
-        _specialInput.Update(Time.deltaTime);
+        input.Update(Time.deltaTime);
     }
 
     public void Dispose()
@@ -82,6 +98,13 @@ public class HeroCombatant : Combatant, IDisposable
             _specialInput.Completed -= HandleSpecialInputCompleted;
             _specialInput.Dispose();
             _specialInput = null;
+        }
+
+        if (_shieldInput != null)
+        {
+            _shieldInput.Completed -= HandleShieldInputCompleted;
+            _shieldInput.Dispose();
+            _shieldInput = null;
         }
 
         if (!InputManager.Instance) return;
@@ -113,7 +136,15 @@ public class HeroCombatant : Combatant, IDisposable
 
     private void HandleActionButtonPressed(int button)
     {
+        if (_shieldInput != null) return;
         if (button != _heroIndex) return;
+        if (!IsAlive) return;
+
+        TryUseSlot(_normalSlot);
+    }
+
+    private void HandleShieldInputCompleted(IReadOnlyList<Combatant> chosen)
+    {
         if (!IsAlive) return;
 
         TryUseSlot(_normalSlot);
@@ -132,7 +163,6 @@ public class HeroCombatant : Combatant, IDisposable
         CombatManager combat = CombatManager.Instance;
         Combatant hovered = combat.SelectedCombatant;
 
-        // o TryExecuteAction valida o SelectedCombatant, então aponta pra um alvo do input
         combat.SelectedCombatant = chosen[0];
 
         TryUseSlot(_specialSlot, chosen);
@@ -167,13 +197,12 @@ public class HeroCombatant : Combatant, IDisposable
         return true;
     }
 
-    public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false)
+    public override void TakeDamage(float amount, List<DamageTypes> damageTypes, bool critical = false, bool ignoreDefense = false)
     {
-        //DAMAGE TAKEN FEEDBACK
         AudioManager.PlayAudio(SoundEffect.PLAYER_DAMAGE);
 
         transform.DOPunchScale(new Vector3(0.1f, 0.15f, 0.1f), 0.1f, 10, 0.9f);
-        base.TakeDamage(amount, damageTypes, critical);
+        base.TakeDamage(amount, damageTypes, critical, ignoreDefense);
         UpdateUI();
     }
 

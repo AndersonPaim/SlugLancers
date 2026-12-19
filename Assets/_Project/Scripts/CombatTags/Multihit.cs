@@ -18,6 +18,5 @@ public class Multihit : CombatTag
 
     public override void OnExecute(ActionProperties action, Combatant source, List<Combatant> targets)
     {
-        //
     }
 }

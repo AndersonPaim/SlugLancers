@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 926778a8b822c084fb0ed7bf51d081fd, type: 3}
   m_Name: Breaching
   m_EditorClassIdentifier: Assembly-CSharp::Breaching
+  _breachWindow: 3
+  _perfectBreachWindow: 1

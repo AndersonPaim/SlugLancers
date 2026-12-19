@@ -2989,7 +2989,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4624076a281544045880a74328c7487b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatManager
-  _tickDuration: 0.25
+  _tickDuration: 1
   _ismPool: feffffffffffffff00000000010000000200000004000000i
   _enemiesAtkPriority: 320000001e00000014000000i
   _enemies:
@@ -2999,7 +2999,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cceaa0d69119efc4e94ba5f10a0b1404, type: 2}
   _heroes:
   - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
-  - {fileID: 11400000, guid: 2f88bb5b0559cd349a9fcbc457ecd906, type: 2}
+  - {fileID: 11400000, guid: 179fccc031f9b0143a6bac9e92f70895, type: 2}
   - {fileID: 11400000, guid: 2f88bb5b0559cd349a9fcbc457ecd906, type: 2}
   _classActionsPos:
   - {fileID: 1705167068}
@@ -3020,6 +3020,7 @@ MonoBehaviour:
   _defeatDuration: 2
   _enemyGap: 4
   _critMultiplier: 2
+  _floatingCanvas: {fileID: 649150254}
   _damageColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
   _criticalColor: {r: 1, g: 0.71341777, b: 0, a: 1}

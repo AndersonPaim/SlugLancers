@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: act_dirkpierce
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_dirkpierce
-  combatTags: []
+  combatTags:
+  - {fileID: 11400000, guid: 042e2e7e55926904db772660c03066f6, type: 2}
   damageTypes: 01000000i
   damage: 8
   cooldown: 0
