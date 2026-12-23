@@ -19,3 +19,5 @@ MonoBehaviour:
   cooldown: 0
   critChance: 5
   displayName: Datura Brew
+  icon: {fileID: 0}
+  maxDistance: 600

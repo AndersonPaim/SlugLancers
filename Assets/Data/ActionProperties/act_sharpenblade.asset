@@ -19,3 +19,5 @@ MonoBehaviour:
   cooldown: 0
   critChance: 0
   displayName: Sharpen Blade
+  icon: {fileID: 0}
+  maxDistance: 600

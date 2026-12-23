@@ -20,3 +20,5 @@ MonoBehaviour:
   cooldown: 0
   critChance: 3
   displayName: Acidic Spew
+  icon: {fileID: 0}
+  maxDistance: 600

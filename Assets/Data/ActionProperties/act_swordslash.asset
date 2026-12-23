@@ -17,7 +17,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 548a02c6e9525754eb1270ff4c5ce649, type: 2}
   damageTypes: 00000000i
   damage: 12
-  cooldown: 4
+  cooldown: 6
   critChance: 5
   displayName: Slash
   icon: {fileID: -6184863405056541384, guid: 0de417796e8ad2b4b91590b975bc5fee, type: 3}

@@ -20,3 +20,4 @@ MonoBehaviour:
   critChance: 5
   displayName: Potion
   icon: {fileID: 0}
+  maxDistance: 600

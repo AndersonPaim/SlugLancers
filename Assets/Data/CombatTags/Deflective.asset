@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Deflective
   m_EditorClassIdentifier: Assembly-CSharp::Deflective
   _parryWindow: 3
-  _perfectParryWindow: 3
+  _perfectParryWindow: 1
   _hastenedEffect: 2
   _hastenedDuration: 20
