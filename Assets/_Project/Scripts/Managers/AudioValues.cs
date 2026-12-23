@@ -8,6 +8,11 @@ public enum SoundEffect
 
     PLAYER_DAMAGE = 21,
     
+    PLAYER_PARRY = 22,
+
+    PLAYER_DEFENCE = 23,
+
+
     ENEMY_ATTACK = 31,
     ENEMY_DAMAGED = 32,
     
