@@ -82,7 +82,13 @@ public class HeroCombatant : Combatant, IDisposable
     {
         if (input == null) return;
 
-        if (!IsAlive || !slot.IsReady || !CombatManager.Instance.InCombat)
+        CombatManager combat = CombatManager.Instance;
+
+        // Nas portas ignora cooldown e morte, para o grupo nunca ficar preso na escolha.
+        bool canBreakDoor = combat.IsChoosingDoor && input is SlashingSkillInput or PiercingSkillInput;
+        bool canFight = combat.InCombat && IsAlive && slot.IsReady;
+
+        if (!canBreakDoor && !canFight)
         {
             input.Reset();
             return;

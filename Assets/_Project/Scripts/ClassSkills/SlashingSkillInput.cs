@@ -12,6 +12,7 @@ public class SlashingSkillInput : SkillInput
     private readonly List<Combatant> _targets = new();
     private SlashTrail _trail;
     private bool _slashing;
+    private bool _doorHit;
     private Vector2 _lastPosition;
     private float _length;
     private float _scale;
@@ -41,6 +42,7 @@ public class SlashingSkillInput : SkillInput
     public override void Reset()
     {
         _slashing = false;
+        _doorHit = false;
         _length = 0f;
         _targets.Clear();
 
@@ -101,6 +103,11 @@ public class SlashingSkillInput : SkillInput
         }
 
         CollectTargets(_lastPosition, position);
+
+        // Um corte de verdade (não um clique parado) dá dano na porta uma única vez.
+        if (!_doorHit && _length >= MinLength)
+            _doorHit = CombatManager.Instance.TryHitDoor(_lastPosition, position, Hero.Hero.classAction);
+
         _lastPosition = position;
         if (_trail) _trail.AddPoint(position);
     }

@@ -23,7 +23,17 @@ public class ActionSlot : MonoBehaviour
         }
     }
 
-    public void StartCooldown() => RemainingTicks = Action.cooldown;
+    public void StartCooldown()
+    {
+        if (CombatManager.Instance.RemoveSkillCooldowns) ResetCooldown();
+        else RemainingTicks = Action.cooldown;
+    }
+
+    public void ResetCooldown()
+    {
+        RemainingTicks = 0f;
+        _cooldownProgress.fillAmount = 0f;
+    }
 
     public void Tick(float speed = 1f)
     {

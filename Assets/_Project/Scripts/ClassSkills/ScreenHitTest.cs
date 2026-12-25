@@ -22,16 +22,17 @@ public static class ScreenHitTest
             Vector2 b = camera.WorldToScreenPoint(bounds.max);
             Rect rect = Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
 
-            if (SegmentHitsRect(from, to, rect)) return true;
+            if (SegmentHitsRect(from, to, rect, out _)) return true;
         }
 
         return false;
     }
 
-    private static bool SegmentHitsRect(Vector2 from, Vector2 to, Rect rect)
+    // enter: em que ponto do segmento (0 a 1) o retângulo é tocado.
+    public static bool SegmentHitsRect(Vector2 from, Vector2 to, Rect rect, out float enter)
     {
         Vector2 delta = to - from;
-        float enter = 0f;
+        enter = 0f;
         float exit = 1f;
 
         for (int axis = 0; axis < 2; axis++)

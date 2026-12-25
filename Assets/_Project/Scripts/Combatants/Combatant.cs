@@ -190,7 +190,8 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
         if (!IsAlive) return;
 
         float modifier = ignoreDefense ? 1f : Properties.GetDamageModifier(damageTypes);
-        int final = Mathf.Clamp(Mathf.RoundToInt(amount * modifier), 0, CurrentHp);
+        float multiplier = CombatManager.Instance.DamageMultiplier;
+        int final = Mathf.Clamp(Mathf.RoundToInt(amount * modifier * multiplier), 0, CurrentHp);
 
         CurrentHp -= final;
         OnHpChanged?.Invoke(this, -final);

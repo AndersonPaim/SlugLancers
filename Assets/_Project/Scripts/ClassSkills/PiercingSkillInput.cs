@@ -19,6 +19,7 @@ public class PiercingSkillInput : SkillInput
     private float _range;
     private float _travelled;
     private float _scale;
+    private bool _doorHit;
 
     private float MaxDistance => Hero.Hero.classAction.maxDistance;
 
@@ -49,6 +50,7 @@ public class PiercingSkillInput : SkillInput
     public override void Reset()
     {
         _state = State.Idle;
+        _doorHit = false;
         _range = 0f;
         _travelled = 0f;
         _targets.Clear();
@@ -104,6 +106,10 @@ public class PiercingSkillInput : SkillInput
         Vector2 from = _anchor + _direction * (previous * _scale);
         Vector2 to = _anchor + _direction * (_travelled * _scale);
         CollectTargets(from, to);
+
+        // Cada flecha dá dano na porta uma única vez.
+        if (!_doorHit) _doorHit = CombatManager.Instance.TryHitDoor(from, to, Hero.Hero.classAction);
+
 
         _visual.DrawFlight(_visual.ToLocal(to), _direction);
 

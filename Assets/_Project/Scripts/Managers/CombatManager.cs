@@ -33,6 +33,13 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private float _transitionDuration = 2f;
     [SerializeField, TextArea] private List<string> _floorDescriptions = new();
 
+    [Header("Doors")]
+    [SerializeField] private DoorSelection _doorSelection;
+    [SerializeField] private List<DoorProperties> _doorPool = new();
+    [SerializeField] private float _doorBreakDelay = 0.8f;
+    [Tooltip("Chance (%) de as portas aparecerem de novo a partir do andar 2.")]
+    [SerializeField, Range(0f, 100f)] private float _doorChance = 30f;
+
     [Header("Defeat")]
     [SerializeField] private ResultsUI _resultsScreen;
     [SerializeField] private GameObject _defeatScreen;
@@ -63,6 +70,15 @@ public class CombatManager : MonoBehaviour
 
     public bool InCombat => _inCombat;
     public int CurrentFloor => _currentFloor;
+    public DoorProperties CurrentDoor { get; private set; }
+
+    // Modificadores da porta escolhida. Sem porta, ou com valor 0, vale o padrão.
+    private CombatModifiers Modifiers => CurrentDoor != null ? CurrentDoor.combatModifiers : null;
+    public float DamageMultiplier => Modifiers != null && Modifiers.DamageMultiplier > 0f ? Modifiers.DamageMultiplier : 1f;
+    public float TickDuration => Modifiers != null && Modifiers.TickDuration > 0f ? Modifiers.TickDuration : _tickDuration;
+    public bool RemoveSkillCooldowns => Modifiers != null && Modifiers.RemoveSkillCooldowns;
+    public float CritMultiplier => _critMultiplier;
+    public bool IsChoosingDoor => _doorSelection != null && _doorSelection.IsChoosing;
     public RunData RunData => _runData;
     public IReadOnlyList<Combatant> Heroes => _heroesCombatants;
     public IReadOnlyList<Combatant> Enemies => _enemyCombatants;
@@ -119,6 +135,8 @@ public class CombatManager : MonoBehaviour
             _transitionRoutine = null;
         }
 
+        if (_doorSelection != null) _doorSelection.Hide();
+
         StopCombat();
     }
 
@@ -151,7 +169,9 @@ public class CombatManager : MonoBehaviour
         if (_floorTransitionUI != null) _floorTransitionUI.Hide();
         if (_defeatScreen != null) _defeatScreen.SetActive(false);
         if (_resultsScreen != null) _resultsScreen.Hide();
+        if (_doorSelection != null) _doorSelection.Hide();
 
+        CurrentDoor = null;
         ClearEnemies();
         ClearHeroes();
 
@@ -283,9 +303,22 @@ public class CombatManager : MonoBehaviour
 
         UpdateRunData();
 
+        // Zera o que sobrou de cooldown do andar anterior.
+        if (RemoveSkillCooldowns) ResetHeroCooldowns();
+
         _inCombat = true;
         _tickRoutine = StartCoroutine(TickLoop());
         OnCombatStarted?.Invoke();
+    }
+
+    private void ResetHeroCooldowns()
+    {
+        foreach (Combatant combatant in _heroesCombatants)
+        {
+            if (combatant is not HeroCombatant hero) continue;
+
+            foreach (ActionSlot slot in hero.Slots) slot.ResetCooldown();
+        }
     }
 
     private void HandleVictory()
@@ -339,10 +372,28 @@ public class CombatManager : MonoBehaviour
 
         if (_floorTransitionUI != null) _floorTransitionUI.Hide();
 
+        // CurrentDoor não é limpo aqui: os modificadores valem até escolher outra porta.
+        if (ShouldShowDoors())
+        {
+            _doorSelection.Show(_doorPool);
+            yield return new WaitUntil(() => _doorSelection.HasChosen);
+
+            CurrentDoor = _doorSelection.Chosen;
+            yield return new WaitForSeconds(_doorBreakDelay);
+            _doorSelection.Hide();
+        }
+
         SpawnEnemies();
 
         _transitionRoutine = null;
         BeginCombat();
+    }
+
+    private bool ShouldShowDoors()
+    {
+        if (_doorSelection == null || _doorPool.Count == 0) return false;
+
+        return _currentFloor == 1 || UnityEngine.Random.value * 100f < _doorChance;
     }
 
     private string GetFloorDescription(int floor)
@@ -399,7 +450,7 @@ public class CombatManager : MonoBehaviour
 
     private IEnumerator TickLoop()
     {
-        WaitForSeconds wait = new WaitForSeconds(_tickDuration);
+        WaitForSeconds wait = new WaitForSeconds(TickDuration);
 
         while (_inCombat)
         {
@@ -449,6 +500,11 @@ public class CombatManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    public bool TryHitDoor(Vector2 from, Vector2 to, ActionProperties action)
+    {
+        return _doorSelection != null && _doorSelection.TryHit(from, to, action);
     }
 
     public bool TryExecuteAction(ActionProperties action, Combatant source, List<Combatant> targets)
@@ -539,7 +595,7 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-    private void SpawnFloatingText(Combatant target, int amount, bool isHeal, bool isCrit)
+    public void SpawnFloatingText(Component target, int amount, bool isHeal, bool isCrit)
     {
         string label = isHeal ? $"+{amount}" : amount.ToString();
         Color color = isHeal ? _healColor : isCrit ? _criticalColor : _damageColor;
@@ -547,7 +603,7 @@ public class CombatManager : MonoBehaviour
         SpawnFloatingText(target, label, color);
     }
 
-    public void SpawnFloatingText(Combatant target, string label, Color color)
+    public void SpawnFloatingText(Component target, string label, Color color)
     {
         Canvas root = ResolveCanvas(target);
         if (root == null) return;
@@ -570,7 +626,7 @@ public class CombatManager : MonoBehaviour
         StartCoroutine(AnimateFloatingText(rect, text));
     }
 
-    private Canvas ResolveCanvas(Combatant target)
+    private Canvas ResolveCanvas(Component target)
     {
         if (_floatingCanvas != null) return _floatingCanvas.rootCanvas;
 
@@ -580,7 +636,7 @@ public class CombatManager : MonoBehaviour
         return canvas != null ? canvas.rootCanvas : null;
     }
 
-    private Vector3 GetFeedbackPosition(Combatant target, Canvas root)
+    private Vector3 GetFeedbackPosition(Component target, Canvas root)
     {
         if (_floatingCanvas == null || target.GetComponentInParent<Canvas>() == _floatingCanvas.rootCanvas)
             return target.transform.position;
