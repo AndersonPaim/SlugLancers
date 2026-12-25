@@ -19,3 +19,5 @@ MonoBehaviour:
   cooldown: 0
   critChance: 7
   displayName: Lance Thrust
+  icon: {fileID: 0}
+  maxDistance: 600

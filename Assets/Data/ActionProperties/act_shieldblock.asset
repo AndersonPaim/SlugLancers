@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: act_shieldblock
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_shieldblock
-  combatTags: []
+  combatTags:
+  - {fileID: 11400000, guid: 018c2c93ad5d661479e7e452f94f2272, type: 2}
   damageTypes: 
   damage: 0
-  cooldown: 8
+  cooldown: 12
   critChance: 0
   displayName: Block
+  icon: {fileID: -3570616174429258415, guid: fc107ad56ea2b7a458e0df5381ecb02b, type: 3}
+  maxDistance: 600

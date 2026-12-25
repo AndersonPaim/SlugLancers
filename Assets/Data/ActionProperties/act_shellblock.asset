@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: act_shellblock
   m_EditorClassIdentifier: Assembly-CSharp::ActionProperties
   id: act_shellblock
-  combatTags: []
+  combatTags:
+  - {fileID: 11400000, guid: 018c2c93ad5d661479e7e452f94f2272, type: 2}
   damageTypes: 
   damage: 0
   cooldown: 0
   critChance: 0
   displayName: Block
+  icon: {fileID: 0}
+  maxDistance: 600

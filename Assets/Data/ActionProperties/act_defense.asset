@@ -15,10 +15,9 @@ MonoBehaviour:
   id: act_defense
   combatTags:
   - {fileID: 11400000, guid: 018c2c93ad5d661479e7e452f94f2272, type: 2}
-  - {fileID: 11400000, guid: dd927df1b24a68440823f376d4f8fa84, type: 2}
   damageTypes: 
   damage: 0
-  cooldown: 3
+  cooldown: 8
   critChance: 0
   displayName: Defense
   icon: {fileID: -1774786613643073782, guid: e9e88f13d52f5e94c9b3ea8e6be63cb4, type: 3}

@@ -22,3 +22,5 @@ MonoBehaviour:
   cooldown: 0
   critChance: 9
   displayName: Poison Darts
+  icon: {fileID: 0}
+  maxDistance: 600
