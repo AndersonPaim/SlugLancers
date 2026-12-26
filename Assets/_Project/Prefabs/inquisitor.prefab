@@ -1015,6 +1015,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5146424614557427467}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7432332822802775392
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1707663923325473136}
+  m_Layer: 0
+  m_Name: AttackPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1707663923325473136
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7432332822802775392}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.13, y: 2.91, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8626307951339487864}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7531023446635712346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1266,6 +1297,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6008660468373676296}
+    - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1707663923325473136}
     - targetCorrespondingSourceObject: {fileID: -1340251776519287769, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       insertIndex: 0
       addedObject: {fileID: 6777905703091363389}
@@ -1520,6 +1554,8 @@ MonoBehaviour:
   _nameText: {fileID: 6698436838192438770}
   _backgroundImage: {fileID: 7823935183742547063}
   _animator: {fileID: 487194146193932036}
+  _attackVfx: {fileID: 5116719472204795407, guid: 19693345c47d34d4387b1088ff58cb1f, type: 3}
+  _attackPos: {fileID: 1707663923325473136}
 --- !u!61 &2038958445516410818
 BoxCollider2D:
   m_ObjectHideFlags: 0

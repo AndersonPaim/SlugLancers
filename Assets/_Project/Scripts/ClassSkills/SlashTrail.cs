@@ -26,6 +26,7 @@ public class SlashTrail : MaskableGraphic
         UiOnTop.Apply(go);
 
         SlashTrail trail = go.AddComponent<SlashTrail>();
+        if (ColorUtility.TryParseHtmlString("#FF5CC0", out Color color)) trail.color = color;
         trail._camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         trail.raycastTarget = false;
         return trail;

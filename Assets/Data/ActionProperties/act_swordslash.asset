@@ -20,5 +20,5 @@ MonoBehaviour:
   cooldown: 6
   critChance: 5
   displayName: Slash
-  icon: {fileID: -6184863405056541384, guid: 0de417796e8ad2b4b91590b975bc5fee, type: 3}
+  icon: {fileID: 2297805347266612248, guid: b71731688fd41c44481fdfedd080869e, type: 3}
   maxDistance: 3000

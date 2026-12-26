@@ -29,6 +29,7 @@ public class BowVisual : MaskableGraphic
 
         BowVisual visual = go.AddComponent<BowVisual>();
         visual._camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        visual.color = new Color32(0x72, 0xD6, 0xA0, 0xFF);
         visual.raycastTarget = false;
         return visual;
     }

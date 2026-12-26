@@ -13,6 +13,14 @@ public class RunData
     public int DamageTaken;
 }
 
+[Serializable]
+public class ClassColors
+{
+    public DamageTypes DamageTypes;
+    public Color ClassColor;
+    public Sprite ClassSprite;
+}
+
 public class CombatManager : MonoBehaviour
 {
     public static CombatManager Instance { get; private set; }
@@ -22,10 +30,12 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private List<int> _enemiesAtkPriority = new();
     [SerializeField] private List<EnemiesGroup> _enemies = new();
     [SerializeField] private List<HeroProperties> _heroes = new();
-    [SerializeField] private List<Transform> _classActionsPos = new();
     [SerializeField] private HeroCombatant _heroPrefab;
     [SerializeField] private Transform _heroesPosition;
     [SerializeField] private Transform _enemiesPosition;
+    
+    [Header("UI")]
+    [SerializeField] private List<ClassColors> _classColors = new();
 
     [Header("Floors")]
     [SerializeField] private FloorTransitionUI _floorTransitionUI;
@@ -37,7 +47,6 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private DoorSelection _doorSelection;
     [SerializeField] private List<DoorProperties> _doorPool = new();
     [SerializeField] private float _doorBreakDelay = 0.8f;
-    [Tooltip("Chance (%) de as portas aparecerem de novo a partir do andar 2.")]
     [SerializeField, Range(0f, 100f)] private float _doorChance = 30f;
 
     [Header("Defeat")]
@@ -212,20 +221,26 @@ public class CombatManager : MonoBehaviour
         foreach (HeroProperties hero in _heroes)
         {
             HeroCombatant combatant = Instantiate(_heroPrefab, _heroesPosition);
-            Transform actionsPos = _classActionsPos[heroIndex];
-            int childCount = actionsPos.childCount;
-
-            combatant.Initialize(hero, heroIndex, actionsPos);
-
-            for (int i = childCount; i < actionsPos.childCount; i++)
-            {
-                _heroActionObjects.Add(actionsPos.GetChild(i).gameObject);
-            }
-
+            combatant.Initialize(hero, heroIndex, GetClassColors(hero));
             _heroesCombatants.Add(combatant);
-
             heroIndex++;
         }
+    }
+
+    // As cores vêm sempre do damage type da classAction. Retorna null se não houver na lista.
+    private ClassColors GetClassColors(HeroProperties hero)
+    {
+        if (hero.classAction != null)
+        {
+            foreach (DamageTypes type in hero.classAction.damageTypes)
+            {
+                ClassColors match = _classColors.Find(x => x.DamageTypes == type);
+                if (match != null) return match;
+            }
+        }
+
+        Debug.LogWarning($"Sem cor de classe para {hero.name}: nenhum damageType da classAction está em Class Colors.", hero);
+        return null;
     }
 
     private void SpawnEnemies()

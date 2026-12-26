@@ -12,6 +12,8 @@ public class EnemyCombatant : Combatant
     [SerializeField] private TextMeshProUGUI _nameText;
     [SerializeField] private Image _backgroundImage;
     [SerializeField] private Animator _animator;
+    [SerializeField] private ParticleSystem _attackVfx;
+    [SerializeField] private Transform _attackPos;
     
     private int _tickOffset;
 
@@ -145,7 +147,7 @@ public class EnemyCombatant : Combatant
         if (CombatManager.Instance.TryExecuteAction(cycle.actionId, this, targets))
         {
             transform.DOPunchScale(Vector3.one * 0.2f, 0.2f);
-            Debug.Log("ENEMY ACTION");
+            Instantiate(_attackVfx, _attackPos);
             TryChangeOffset();
         }
     }

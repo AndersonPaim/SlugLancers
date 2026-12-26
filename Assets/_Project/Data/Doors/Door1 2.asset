@@ -19,4 +19,4 @@ MonoBehaviour:
   combatModifiers:
     DamageMultiplier: 1
     TickDuration: 1
-    RemoveSkillCooldowns: 1
+    RemoveSkillCooldowns: 0

@@ -19,5 +19,5 @@ MonoBehaviour:
   cooldown: 12
   critChance: 7
   displayName: Coward's Stab
-  icon: {fileID: -1010281952733911510, guid: 574340eb741d7f4478afa2dc0be4ef49, type: 3}
+  icon: {fileID: -6943931356351297129, guid: 06fa48f4c55338e4fb9e5ad50cd89e14, type: 3}
   maxDistance: 600

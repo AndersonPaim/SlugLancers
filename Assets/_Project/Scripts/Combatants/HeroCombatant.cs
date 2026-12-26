@@ -9,6 +9,8 @@ public class HeroCombatant : Combatant, IDisposable
 {
     [SerializeField] private ActionSlot _actionPrefab;
     [SerializeField] private Transform _actionsPosition;
+    [SerializeField] private Image _heroBg;
+    [SerializeField] private ActionBg _actionBg;
 
     public HeroProperties Hero { get; private set; }
     public Combatant SelectedTarget { get; set; }
@@ -25,11 +27,13 @@ public class HeroCombatant : Combatant, IDisposable
     private Tween _hpFlashTween;
     private Tween _damageTween;
 
-    public void Initialize(HeroProperties hero, int heroIndex, Transform classActionPos)
+    public void Initialize(HeroProperties hero, int heroIndex, ClassColors classColors)
     {
         base.Initialize(hero, heroIndex);
         Hero = hero;
         _heroIndex = heroIndex;
+        _heroBg.color = classColors.ClassColor;
+        _actionBg.Initialize(heroIndex, classColors);
 
         InputManager inputManager = InputManager.Instance;
 
@@ -52,7 +56,7 @@ public class HeroCombatant : Combatant, IDisposable
             {
                 _specialInput.Completed += HandleSpecialInputCompleted;
 
-                _specialSlot = CreateSlot(classAction, _specialInput.Label, classActionPos);
+                _specialSlot = CreateSlot(classAction, _specialInput.Label, _actionBg.ActionPos);
                 _slots.Add(_specialSlot);
             }
         }
@@ -68,7 +72,7 @@ public class HeroCombatant : Combatant, IDisposable
     private ActionSlot CreateSlot(ActionProperties action, string key, Transform parent)
     {
         ActionSlot slot = Instantiate(_actionPrefab, parent);
-        slot.Initialize(action, key);
+        slot.Initialize(action, key, _heroBg.color, _actionBg);
         return slot;
     }
 

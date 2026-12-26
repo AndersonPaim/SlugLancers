@@ -15,10 +15,10 @@ MonoBehaviour:
   id: act_shieldblock
   combatTags:
   - {fileID: 11400000, guid: 018c2c93ad5d661479e7e452f94f2272, type: 2}
-  damageTypes: 
+  damageTypes: 09000000i
   damage: 0
   cooldown: 12
   critChance: 0
   displayName: Block
-  icon: {fileID: -3570616174429258415, guid: fc107ad56ea2b7a458e0df5381ecb02b, type: 3}
+  icon: {fileID: 5657831938524820955, guid: bac56433b8dfca84bbca68d3d4ef83a7, type: 3}
   maxDistance: 600
