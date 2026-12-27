@@ -179,7 +179,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 3
+      scalar: 12
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -470,20 +470,20 @@ ParticleSystem:
         - serializedVersion: 3
           time: 0
           value: 1
-          inSlope: 7.4207153
-          outSlope: 7.4207153
+          inSlope: 7.875
+          outSlope: 7.875
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
-          outWeight: 0.03837953
+          outWeight: 0.033755273
         - serializedVersion: 3
           time: 1
-          value: 0
-          inSlope: -0.09778982
-          outSlope: -0.09778982
+          value: 0.0063323975
+          inSlope: -1.9023994
+          outSlope: -1.9023994
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.14072496
+          inWeight: 0.08649796
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -2266,7 +2266,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: e7e9b131ca0985341bd78e1df4ad0b26, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
