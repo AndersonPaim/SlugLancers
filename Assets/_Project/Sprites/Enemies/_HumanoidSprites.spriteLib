@@ -24,9 +24,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: -614461655753767816, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: InquisitorHead
       m_Hash: 363954990
-      m_Sprite: {fileID: -8451597744383764503, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: 4629235234810486838, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -8451597744383764503, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: 4629235234810486838, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: Torso
@@ -40,9 +40,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: 3715284496792692826, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: 5027989242680795134, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: 746254559664269339, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 5027989242680795134, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: 746254559664269339, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: LArm
@@ -56,9 +56,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: 9204267177955713682, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: -6265682143241004436, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: 4675508954080872942, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -6265682143241004436, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: 4675508954080872942, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: RArm
@@ -72,9 +72,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: -4950435648248188162, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: 4878775248695996503, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: -4762782507593326196, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 4878775248695996503, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: -4762782507593326196, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: Waist
@@ -88,9 +88,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: 3307168394323469039, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: -1889322413739275720, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: 7894851788382082220, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -1889322413739275720, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: 7894851788382082220, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: LEye
@@ -104,9 +104,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: 5940534300251150516, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: 8751344673093295263, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: -1449146626311844569, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 8751344673093295263, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: -1449146626311844569, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: REye
@@ -120,9 +120,9 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: 4036418152756932589, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: 3049416402675699441, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: 7608063755380002566, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 3049416402675699441, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: 7608063755380002566, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   - m_Name: Mouth
@@ -136,11 +136,11 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: -1979424127926886795, guid: f8174c4c29336ed47a52e39a674489ff, type: 3}
     - m_Name: Inquisitor
       m_Hash: 320842584
-      m_Sprite: {fileID: 8364621208529894056, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_Sprite: {fileID: 7647202463007365604, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 8364621208529894056, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
+      m_SpriteOverride: {fileID: 7647202463007365604, guid: e5a8b7805a743f84ab94f07449e881ef, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639328465345205109
+  m_ModificationHash: 639339913542199372
   m_Version: 1
