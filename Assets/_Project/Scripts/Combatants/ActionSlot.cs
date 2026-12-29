@@ -21,7 +21,8 @@ public class ActionSlot : MonoBehaviour
     {
         Action = action;
         _inputText.text = key;
-        _cooldownProgress.color = actionColor;
+        //_cooldownProgress.color = actionColor; 
+        // SET COOLDOWN TO BLACK TO IMPROVE CONTRAST AND CLARITY
         _background = actionBg.Background;
 
         if (action.icon != null)

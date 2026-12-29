@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e48d544422e82e547b4a891e13e4d7d9
+guid: 33e2f090bd40d3540a870a61a483205d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3327537628124800272
-    second: "Combat Screen\u2B50 (3)_0"
+      213: 7880431069591083888
+    second: action_cooldown_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Combat Screen\u2B50 (3)_0"
+      name: action_cooldown_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 3840
-        height: 2160
+        width: 218
+        height: 212
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 015ef1db7d9cd2e20800000000000000
-      internalID: 3327537628124800272
+      spriteID: 07b9de33e4aec5d60800000000000000
+      internalID: 7880431069591083888
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "Combat Screen\u2B50 (3)_0": 3327537628124800272
+      action_cooldown_0: 7880431069591083888
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

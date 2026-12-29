@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 13015388}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.53, z: 0}
+  m_LocalPosition: {x: 0, y: -1.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -813,8 +813,8 @@ RectTransform:
   m_GameObject: {fileID: 276662002}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.7, y: 1.7, z: 1.7}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 649150255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1162,7 +1162,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: -89.3
+  m_Spacing: 45
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -3363,14 +3363,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4624076a281544045880a74328c7487b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatManager
-  _tickDuration: 1
-  _ismPool: feffffffffffffff00000000010000000200000004000000i
+  _tickDuration: 0.5
+  _ismPool: feffffff00000000020000000300000004000000050000000600000008000000i
   _enemiesAtkPriority: 320000001e00000014000000i
   _enemies:
-  - {fileID: 11400000, guid: 04e2336a5ea405c47b81ffcfcb5f082a, type: 2}
-  - {fileID: 11400000, guid: fe3cb7b74bec25f47ad0d62f890d7aa9, type: 2}
   - {fileID: 11400000, guid: 0cc59be40277778458f0a6046ac7c135, type: 2}
   - {fileID: 11400000, guid: cceaa0d69119efc4e94ba5f10a0b1404, type: 2}
+  - {fileID: 11400000, guid: 04e2336a5ea405c47b81ffcfcb5f082a, type: 2}
   _heroes:
   - {fileID: 11400000, guid: bb7475e24e626804f86364afc631e576, type: 2}
   - {fileID: 11400000, guid: 179fccc031f9b0143a6bac9e92f70895, type: 2}
@@ -4822,6 +4821,18 @@ PrefabInstance:
     - target: {fileID: 1529550612169513175, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2636519782419397656, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8235294
+      objectReference: {fileID: 0}
+    - target: {fileID: 2636519782419397656, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 2636519782419397656, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
+      propertyPath: m_Color.r
+      value: 0.94509804
       objectReference: {fileID: 0}
     - target: {fileID: 5204291018764050782, guid: 978e36ba2649df44eb47da1b3d1497cd, type: 3}
       propertyPath: m_Pivot.x
