@@ -11,10 +11,12 @@ public enum SoundEffect
     PLAYER_PARRY = 22,
 
     PLAYER_DEFENCE = 23,
+    PLAYER_RAISESHIELD = 24,
 
 
-    ENEMY_ATTACK = 31,
-    ENEMY_DAMAGED = 32,
-    
+    INQ_ATTACK = 31,
+    INQ_DAMAGED = 32,
+    INQ_WINDUP = 33,
+    INQ_DEATH = 34,    
     
 }

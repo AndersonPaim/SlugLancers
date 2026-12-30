@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66029454c66699449918e72d3dcedf53, type: 3}
-  m_Name: SFX_enemy_damaged
+  m_Name: SFX_inq_death
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectData
-  effect: 32
+  effect: 34
   clips:
-  - {fileID: 8300000, guid: 0584389cae444b14195f6f4309f1267e, type: 3}
+  - {fileID: 8300000, guid: 5137e58ce159a0f4eb28389a20e25c2c, type: 3}
   volume: 1
   pitchRange: {x: 1, y: 1}
   loop: 0

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SFX_attack_pierce
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectData
   effect: 2
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: d0ce568b1f03a1a4a9f9e7d75dda402a, type: 3}
   volume: 1
   pitchRange: {x: 1, y: 1}
   loop: 0

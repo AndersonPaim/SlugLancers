@@ -107,7 +107,7 @@ public class EnemyCombatant : Combatant
         if (state == EnemyCycleState.Action)
         {
             //Enter action VFX here
-            AudioManager.PlayAudio(SoundEffect.ENEMY_ATTACK);
+            AudioManager.PlayAudio(SoundEffect.INQ_ATTACK);
             //animator.CrossFade("idle_idle", 0.2f);
             _backgroundImage.color = Color.red;
         }
@@ -118,6 +118,7 @@ public class EnemyCombatant : Combatant
         }
         else if (state == EnemyCycleState.Windup)
         {
+            AudioManager.PlayAudio(SoundEffect.INQ_WINDUP);
             animator.Play("to_windup");
             _backgroundImage.color = Color.yellow;
         }
@@ -194,7 +195,10 @@ public class EnemyCombatant : Combatant
     public override void TakeDamage(float amount, List<DamageTypes> damageTypes,  bool critical = false, bool ignoreDefense = false)
     {
         //feedbacks de damage aqui
-        AudioManager.PlayAudio(SoundEffect.ENEMY_DAMAGED);
+        //QUANDO TIVEREM MAIS INIMIGOS, VAMOS PRECISAR ACESSAR O TIPO DO INIMIGO E O SEU SFX DE DANO ESPECIFICO
+        AudioManager.PlayAudio(SoundEffect.INQ_DAMAGED);
+        //PRECISA PROCESSAR QUAL TIPO DE DANO É E APLICAR O SFX CORRETO (SLASH, PIERCE)
+        AudioManager.PlayAudio(SoundEffect.ATTACK_SLASH);
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }
@@ -203,6 +207,8 @@ public class EnemyCombatant : Combatant
     {
         base.Die();
         _nameText.color = Color.gray5;
+        
+        AudioManager.PlayAudio(SoundEffect.INQ_DEATH);
         
         foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
         {

@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66029454c66699449918e72d3dcedf53, type: 3}
-  m_Name: SFX_enemy_attack
+  m_Name: SFX_raise_shield
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectData
-  effect: 31
+  effect: 24
   clips:
-  - {fileID: 8300000, guid: 9668d1f1e7bf5f64087d02d5b3942e4d, type: 3}
+  - {fileID: 8300000, guid: dae22941fa3a44540be80fcd14bca5ba, type: 3}
   volume: 1
   pitchRange: {x: 1, y: 1}
   loop: 0
