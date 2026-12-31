@@ -64,6 +64,7 @@ public class PiercingSkillInput : SkillInput
     private void Begin(Vector2 position)
     {
         Reset();
+        Debug.Log("SFX HERE");
 
         Canvas canvas = Hero.GetComponentInParent<Canvas>();
         if (canvas == null) return;
@@ -77,6 +78,7 @@ public class PiercingSkillInput : SkillInput
 
     private void Aim(Vector2 position)
     {
+
         Vector2 pull = _anchor - position;
         float length = pull.magnitude / _scale;
 
@@ -88,18 +90,21 @@ public class PiercingSkillInput : SkillInput
 
     private void Shoot()
     {
+        //Eventually might need to detect which weapon is being used and call appropriate SFX
+        AudioManager.PlayAudio(SoundEffect.ATTACK_PIERCE_RELEASE);
+
         if (_range <= 0f)
         {
             Reset();
             return;
         }
-
         _travelled = 0f;
         _state = State.Flying;
     }
 
     private void Fly(float deltaTime)
     {
+        Debug.Log("SFX HERE");
         float previous = _travelled;
         _travelled = Mathf.Min(_travelled + ArrowSpeed * deltaTime, _range);
 

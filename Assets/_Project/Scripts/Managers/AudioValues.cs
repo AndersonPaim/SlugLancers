@@ -3,7 +3,9 @@ public enum SoundEffect
     NONE = 0,
 
     ATTACK_SLASH = 1,
-    ATTACK_PIERCE = 2,
+    ATTACK_PIERCE_START = 2,
+    ATTACK_PIERCE_RELEASE = 3,
+
 
 
     PLAYER_DAMAGE = 21,

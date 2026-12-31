@@ -114,6 +114,7 @@ public class SlashingSkillInput : SkillInput
 
     private void Finish()
     {
+        AudioManager.PlayAudio(SoundEffect.ATTACK_SLASH);
         _targets.RemoveAll(target => !target.IsAlive);
 
         if (_targets.Count > 0 && _length >= MinLength)

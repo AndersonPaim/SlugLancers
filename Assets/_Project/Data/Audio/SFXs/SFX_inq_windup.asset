@@ -15,6 +15,8 @@ MonoBehaviour:
   effect: 33
   clips:
   - {fileID: 8300000, guid: 42eb995fb94d0ba4b9626ebbe732da2c, type: 3}
+  - {fileID: 8300000, guid: badbc09a794ed76458d377b596206609, type: 3}
+  - {fileID: 8300000, guid: 58248aafad571a74fb68f738c4f0ee3b, type: 3}
   volume: 1
   pitchRange: {x: 1, y: 1}
   loop: 0

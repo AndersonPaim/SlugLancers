@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SoundLibrary
   m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
   effects:
+  - {fileID: 11400000, guid: cbae182fe5ac57a48ac43ddb273fa0e5, type: 2}
   - {fileID: 11400000, guid: 767289d36bc2aff4c828a2c80f37943d, type: 2}
-  - {fileID: 11400000, guid: d09e6a864db1085469a85b6044f3b044, type: 2}
   - {fileID: 11400000, guid: e319619dee0f28348afc8c36644c5221, type: 2}
   - {fileID: 11400000, guid: 317317ec38fedfe4a80912968b71caf2, type: 2}
   - {fileID: 11400000, guid: 6cfc804ab9b0b4446af0fa7773674e1c, type: 2}
@@ -23,3 +23,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c95d42132944ad64a877c86366770fd4, type: 2}
   - {fileID: 11400000, guid: bce915804f7fb0447ae983b6eabd98dd, type: 2}
   - {fileID: 11400000, guid: 3f2a081c1f1c2de4fbc4e526fc623903, type: 2}
+  - {fileID: 11400000, guid: d09e6a864db1085469a85b6044f3b044, type: 2}

@@ -53,6 +53,7 @@ public abstract class Combatant : MonoBehaviour, IPointerEnterHandler, IPointerE
     public virtual void Parry()
     {
         CombatManager.Instance.SpawnFloatingText(this, "PARRY", Color.blueViolet);
+        AudioManager.PlayAudio(SoundEffect.PLAYER_PARRY);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

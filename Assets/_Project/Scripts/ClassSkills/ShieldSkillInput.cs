@@ -8,7 +8,11 @@ public class ShieldSkillInput : SkillInput
     {
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
-
-        if (keyboard.spaceKey.wasPressedThisFrame) Complete();
+        
+        if (keyboard.spaceKey.wasPressedThisFrame)
+        {
+            AudioManager.PlayAudio(SoundEffect.PLAYER_RAISESHIELD);
+            Complete();
+        } 
     }
 }

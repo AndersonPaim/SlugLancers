@@ -197,8 +197,6 @@ public class EnemyCombatant : Combatant
         //feedbacks de damage aqui
         //QUANDO TIVEREM MAIS INIMIGOS, VAMOS PRECISAR ACESSAR O TIPO DO INIMIGO E O SEU SFX DE DANO ESPECIFICO
         AudioManager.PlayAudio(SoundEffect.INQ_DAMAGED);
-        //PRECISA PROCESSAR QUAL TIPO DE DANO É E APLICAR O SFX CORRETO (SLASH, PIERCE)
-        AudioManager.PlayAudio(SoundEffect.ATTACK_SLASH);
         base.TakeDamage(amount, damageTypes, critical);
         UpdateUI();
     }

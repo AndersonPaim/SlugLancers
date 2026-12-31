@@ -44,6 +44,7 @@ public class SlashTrail : MaskableGraphic
     public void Release()
     {
         if (_fadeElapsed < 0f) _fadeElapsed = 0f;
+        
     }
 
     private void Update()

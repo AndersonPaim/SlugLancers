@@ -568,12 +568,14 @@ public class CombatManager : MonoBehaviour
 
             if (block == BlockResult.PerfectBlock)
             {
+                AudioManager.PlayAudio(SoundEffect.PLAYER_DEFENCE);
                 SpawnFloatingText(source, "PERFECT BLOCK", Color.darkRed);
                 return;
             }
 
             if (block == BlockResult.Blocked)
             {
+                AudioManager.PlayAudio(SoundEffect.PLAYER_DEFENCE);
                 SpawnFloatingText(source, "PARTIAL BLOCK", Color.crimson);
             }
         }
